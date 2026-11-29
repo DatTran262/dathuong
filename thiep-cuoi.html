@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiệp Cưới Online - Văn Đạt &amp; Thùy Hương | 1126-vandat-thuyhuong</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F4FBFE',
+            ivory: '#FFFFFF',
+            blush: '#DCF2FC',
+            champagne: '#C5A059',
+            champagneDark: '#A68038',
+            burgundy: '#2B7A9B',
+            burgundyLight: '#56A3C4',
+            charcoal: '#1B495E',
+            warmGray: '#4F778A',
+          },
+          fontFamily: {
+            script: ['"Great Vibes"', 'cursive'],
+            serif: ['"Cormorant Garamond"', '"Playfair Display"', 'serif'],
+            sans: ['"Montserrat"', 'sans-serif'],
+          },
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #E3F5FD;
+      color: #1B495E;
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Nền màu nước Xanh Trời Pastel loang mây nhẹ */
+    .sky-watercolor-bg {
+      background-color: #E8F7FE;
+      background-image:
+        radial-gradient(ellipse at 12% 10%, rgba(162, 224, 248, 0.72) 0%, transparent 52%),
+        radial-gradient(ellipse at 85% 18%, rgba(255, 255, 255, 0.92) 0%, transparent 48%),
+        radial-gradient(ellipse at 30% 45%, rgba(186, 234, 252, 0.65) 0%, transparent 58%),
+        radial-gradient(ellipse at 78% 62%, rgba(154, 220, 245, 0.58) 0%, transparent 55%),
+        radial-gradient(ellipse at 20% 88%, rgba(255, 255, 255, 0.85) 0%, transparent 50%),
+        linear-gradient(165deg, #CBEDFB 0%, #E7F7FE 42%, #D4F0FC 78%, #EDF9FF 100%);
+    }
+
+    /* Hiệu ứng vân giấy mỹ thuật cotton mịn */
+    .paper-texture {
+      background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+    }
+
+    /* Thanh tiến trình đọc thiệp */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #C5A059, #2B7A9B, #C5A059);
+      z-index: 90;
+      transition: width 0.1s ease-out;
+    }
+
+    /* ==========================================
+       PHONG BÌ 3D MỞ THIỆP TƯƠNG TÁC
+       ========================================== */
+    #envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease;
+    }
+
+    #envelope-overlay.hidden-overlay {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-stage {
+      perspective: 1400px;
+      width: 100%;
+      max-width: 440px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 11;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #F5FBFF 0%, #D9F1FC 100%);
+      box-shadow:
+        0 25px 60px rgba(27, 73, 94, 0.22),
+        0 0 0 1px rgba(197, 160, 89, 0.45),
+        inset 0 0 30px rgba(255, 255, 255, 0.8);
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+    }
+
+    .envelope-stage:hover .envelope-wrapper {
+      transform: translateY(-6px) scale(1.015);
+      box-shadow:
+        0 32px 70px rgba(27, 73, 94, 0.28),
+        0 0 0 1.5px rgba(197, 160, 89, 0.75);
+    }
+
+    /* Lớp lót bên trong phong bì */
+    .envelope-lining {
+      position: absolute;
+      inset: 6px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #98D7F2 0%, #CBEDFB 100%);
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    /* Tấm thiệp bên trong phong bì */
+    .envelope-letter {
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      bottom: 8%;
+      height: 84%;
+      background: #FFFFFF;
+      border-radius: 14px;
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      box-shadow: 0 8px 25px rgba(27, 73, 94, 0.12);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      text-align: center;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+    }
+
+    .envelope-wrapper.is-open .envelope-letter {
+      transform: translateY(-42%) scale(1.03);
+    }
+
+    /* Các nếp gấp túi phong bì */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      overflow: hidden;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .envelope-pocket::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #EEF9FF 49.5%, rgba(197, 160, 89, 0.35) 50%, transparent 50.8%);
+      clip-path: polygon(0 0, 54% 54%, 0 100%);
+    }
+
+    .envelope-pocket::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(225deg, #E5F6FE 49.5%, rgba(197, 160, 89, 0.35) 50%, transparent 50.8%);
+      clip-path: polygon(100% 0, 46% 54%, 100% 100%);
+    }
+
+    .envelope-bottom-flap {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      background: linear-gradient(0deg, #F8FCFF 0%, #DCF2FC 100%);
+      clip-path: polygon(0 100%, 50% 44%, 100% 100%);
+      border-top: 1px solid rgba(197, 160, 89, 0.4);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    /* Nắp tam giác phía trên lật mở 3D */
+    .envelope-top-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 60%;
+      background: linear-gradient(180deg, #FFFFFF 0%, #D3EFFC 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 96%);
+      transform-origin: top center;
+      transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.1s linear 0.35s;
+      z-index: 5;
+      filter: drop-shadow(0 6px 10px rgba(27, 73, 94, 0.14));
+      border-radius: 18px 18px 0 0;
+    }
+
+    .envelope-wrapper.is-open .envelope-top-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* Con dấu sáp nổi 3D */
+    .wax-seal-btn {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 78px;
+      height: 78px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 30%, #449DC2, #1D5E7A 72%, #134257 100%);
+      border: 3px solid #DFC286;
+      box-shadow:
+        0 10px 24px rgba(19, 66, 87, 0.42),
+        inset 0 2px 6px rgba(255, 255, 255, 0.45),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.35);
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+    }
+
+    .envelope-stage:hover .wax-seal-btn {
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+
+    .envelope-wrapper.is-open .wax-seal-btn {
+      transform: translate(-50%, -50%) scale(1.4);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.55), 0 10px 24px rgba(19, 66, 87, 0.4); }
+      50% { box-shadow: 0 0 0 14px rgba(197, 160, 89, 0), 0 10px 24px rgba(19, 66, 87, 0.4); }
+    }
+    .pulse-ring {
+      animation: gentlePulse 2.2s infinite;
+    }
+
+    /* ==========================================
+       HIỆU ỨNG TRANG THIỆP CHÍNH
+       ========================================== */
+    .arch-frame {
+      border-radius: 9999px 9999px 28px 28px;
+    }
+
+    .organic-blob {
+      border-radius: 62% 38% 46% 54% / 60% 44% 56% 40%;
+    }
+
+    /* Polaroid nghiêng mềm mại */
+    .polaroid-card {
+      background: #FFFFFF;
+      padding: 10px 10px 28px 10px;
+      border-radius: 14px;
+      box-shadow: 0 14px 32px rgba(27, 73, 94, 0.12);
+      border: 1px solid rgba(197, 160, 89, 0.25);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+    }
+
+    .polaroid-card:hover {
+      transform: translateY(-8px) rotate(0deg) scale(1.03) !important;
+      box-shadow: 0 22px 44px rgba(27, 73, 94, 0.2);
+      z-index: 20;
+    }
+
+    /* Băng dính washi tape */
+    .washi-tape {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      width: 74px;
+      height: 22px;
+      background: rgba(162, 224, 248, 0.68);
+      border-left: 1px dashed rgba(43, 122, 155, 0.3);
+      border-right: 1px dashed rgba(43, 122, 155, 0.3);
+      backdrop-filter: blur(2px);
+      z-index: 10;
+    }
+
+    /* Hiệu ứng cuộn trang */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Ruy băng chữ chạy vô tận */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+
+    /* Cánh hoa rơi */
+    @keyframes petalFall {
+      0% {
+        transform: translateY(-10vh) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      12% { opacity: 0.85; }
+      90% { opacity: 0.8; }
+      100% {
+        transform: translateY(108vh) translateX(45px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+    .floating-petal {
+      position: fixed;
+      top: -20px;
+      pointer-events: none;
+      z-index: 40;
+      animation: petalFall linear forwards;
+    }
+
+    /* Xoay đĩa nhạc */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spinSlow 8s linear infinite;
+    }
+  </style>
+</head>
+<body class="sky-watercolor-bg paper-texture antialiased selection:bg-burgundy selection:text-white">
+
+  <!-- Thanh tiến trình đọc thiệp -->
+  <div id="scroll-progress"></div>
+
+  <!-- =========================================================
+       MÀN MỞ ĐẦU: PHONG BÌ THIỆP CƯỚI 3D TƯƠNG TÁC
+       ========================================================= -->
+  <div id="envelope-overlay" class="sky-watercolor-bg paper-texture">
+    <div class="text-center mb-6 px-4">
+      <p class="text-[11px] sm:text-xs uppercase tracking-[0.32em] text-burgundy font-semibold mb-1.5">
+        Save The Date • 27.12.2026
+      </p>
+      <h1 class="font-script text-4xl sm:text-5xl text-charcoal drop-shadow-sm">
+        Thiệp Mời Thành Hôn
+      </h1>
+    </div>
+
+    <!-- Chiếc phong bì 3D -->
+    <div id="envelope-stage" class="envelope-stage" onclick="openWeddingEnvelope()" role="button" tabindex="0" aria-label="Chạm để mở thiệp cưới Văn Đạt và Thùy Hương">
+      <div id="envelope-wrapper" class="envelope-wrapper">
+        <!-- Lớp lót xanh trời bên trong -->
+        <div class="envelope-lining"></div>
+
+        <!-- Tấm thiệp bên trong trượt lên khi mở -->
+        <div class="envelope-letter">
+          <span class="text-[10px] uppercase tracking-[0.25em] text-champagneDark font-semibold">Trân Trọng Kính Mời</span>
+          <p id="env-couple-names" class="font-script text-3xl sm:text-4xl text-burgundy my-1">Văn Đạt &amp; Thùy Hương</p>
+          <div class="w-12 h-[1px] bg-champagne my-1.5"></div>
+          <p id="env-date-text" class="font-serif italic text-sm text-charcoal">Chủ Nhật, 27 Tháng 12, 2026</p>
+        </div>
+
+        <!-- Túi gấp phong bì -->
+        <div class="envelope-pocket"></div>
+        <div class="envelope-bottom-flap"></div>
+
+        <!-- Hoa văn cành lá vàng góc phong bì -->
+        <svg class="absolute bottom-3 left-4 w-16 h-16 text-champagneDark/45 z-10 pointer-events-none" viewBox="0 0 100 100" fill="none">
+          <path d="M12 88 C30 62, 52 44, 82 28" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <ellipse cx="34" cy="64" rx="9" ry="4" transform="rotate(-35 34 64)" fill="currentColor" opacity="0.5"/>
+          <ellipse cx="52" cy="48" rx="9" ry="4" transform="rotate(-30 52 48)" fill="currentColor" opacity="0.5"/>
+          <ellipse cx="44" cy="70" rx="8" ry="3.5" transform="rotate(15 44 70)" fill="currentColor" opacity="0.4"/>
+          <ellipse cx="64" cy="54" rx="8" ry="3.5" transform="rotate(20 64 54)" fill="currentColor" opacity="0.4"/>
+        </svg>
+
+        <!-- Nắp tam giác gập 3D -->
+        <div class="envelope-top-flap"></div>
+
+        <!-- Con dấu sáp nổi 3D ở giữa -->
+        <div class="wax-seal-btn pulse-ring">
+          <div class="w-[62px] h-[62px] rounded-full border border-champagne/70 flex items-center justify-center">
+            <span id="env-monogram" class="font-serif text-xl font-bold tracking-wider text-amber-100">Đ&amp;H</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-7 text-center">
+      <button onclick="openWeddingEnvelope()" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white/85 hover:bg-white text-burgundy border border-champagne/50 shadow-md text-xs font-semibold uppercase tracking-[0.2em] transition transform hover:scale-105 active:scale-95">
+        <i data-lucide="mail-open" class="w-4 h-4 text-champagneDark"></i>
+        Chạm Vào Phong Bì Để Mở Thiệp
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       NỘI DUNG THIỆP CƯỚI CHÍNH
+       ========================================================= -->
+  <main id="main-invitation" class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 relative">
+
+    <!-- Khung giấy mỹ thuật tổng thể -->
+    <div class="bg-white/85 backdrop-blur-md rounded-[36px] shadow-[0_24px_70px_rgba(27,73,94,0.14)] border border-champagne/35 overflow-hidden relative">
+
+      <!-- Viền chỉ vàng ép kim bên trong -->
+      <div class="pointer-events-none absolute inset-3 sm:inset-4 rounded-[28px] border border-champagne/30 z-10"></div>
+
+      <!-- 1. HERO SECTION: ẢNH BÌA VÒM KÉP & TÊN CÔ DÂU CHÚ RỂ -->
+      <section class="relative pt-12 pb-10 px-6 sm:px-12 text-center overflow-hidden">
+        <!-- Mảng màu nước loang nhẹ phía sau -->
+        <div class="absolute -top-20 -left-20 w-72 h-72 rounded-full bg-sky-200/50 blur-3xl pointer-events-none"></div>
+        <div class="absolute top-16 -right-16 w-64 h-64 rounded-full bg-cyan-100/60 blur-3xl pointer-events-none"></div>
+
+        <p class="reveal-item text-[11px] sm:text-xs uppercase tracking-[0.35em] text-burgundy font-semibold mb-3">
+          We Are Getting Married
+        </p>
+
+        <h2 id="hero-names" class="reveal-item font-script text-5xl sm:text-7xl text-charcoal leading-tight mb-2">
+          Văn Đạt <span class="text-champagneDark text-4xl sm:text-6xl">&amp;</span> Thùy Hương
+        </h2>
+
+        <p id="hero-subtitle" class="reveal-item font-serif italic text-base sm:text-lg text-warmGray max-w-md mx-auto mb-8">
+          “Trăm năm tình viên mãn, bạc đầu nghĩa phu thê”
+        </p>
+
+        <!-- Cụm ảnh nghệ thuật Scrapbook: Khung vòm chính + Ảnh giọt nước phụ -->
+        <div class="reveal-item relative max-w-md mx-auto my-4">
+          <!-- Khung vòm chính -->
+          <div class="arch-frame p-2.5 bg-gradient-to-b from-champagne/40 via-sky-100/60 to-white shadow-xl mx-auto w-72 sm:w-80">
+            <div class="arch-frame overflow-hidden aspect-[3/4] relative bg-sky-50">
+              <img
+                id="hero-main-photo"
+                src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85"
+                alt="Ảnh cưới Văn Đạt và Thùy Hương"
+                onerror="this.src='https://placehold.co/600x800/D9F1FC/1B495E?text=Van+Dat+%26+Thuy+Huong'"
+                class="w-full h-full object-cover transition duration-700 hover:scale-105"
+              />
+            </div>
+          </div>
+
+          <!-- Ảnh phụ cắt hình giọt nước chồng lớp -->
+          <div class="hidden sm:block absolute -bottom-5 -right-2 w-32 h-32 p-1.5 bg-white/95 organic-blob shadow-lg border border-champagne/40">
+            <img
+              src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=500&q=80"
+              alt="Khoảnh khắc ngọt ngào"
+              onerror="this.src='https://placehold.co/300x300/CBEDFB/1B495E?text=Love'"
+              class="w-full h-full object-cover organic-blob"
+            />
+          </div>
+
+          <!-- Huy hiệu ngày cưới tròn góc trái -->
+          <div class="absolute -bottom-4 left-2 sm:left-4 w-24 h-24 rounded-full bg-white/95 backdrop-blur-sm border border-champagne/50 shadow-lg flex flex-col items-center justify-center p-2">
+            <span class="text-[9px] uppercase tracking-widest text-warmGray">Tháng 12</span>
+            <span id="badge-day" class="font-serif text-2xl font-bold text-burgundy leading-none my-0.5">27</span>
+            <span id="badge-year" class="text-[10px] font-medium text-champagneDark">2026</span>
+          </div>
+        </div>
+
+        <!-- Thời gian & Google Calendar -->
+        <div class="reveal-item mt-10 max-w-md mx-auto bg-cream/90 border border-champagne/35 rounded-3xl p-5 shadow-sm">
+          <p class="text-xs uppercase tracking-[0.25em] text-burgundy font-semibold mb-1">Hôn Lễ Được Cử Hành Vào Lúc</p>
+          <p id="event-time-display" class="font-serif text-xl sm:text-2xl font-semibold text-charcoal">
+            11:00 • Chủ Nhật, 27/12/2026
+          </p>
+          <p id="event-lunar-display" class="text-xs text-warmGray italic mt-1">
+            (Tức Ngày 19 Tháng 11 Năm Bính Ngọ)
+          </p>
+
+          <div class="mt-3 pt-3 border-t border-champagne/25">
+            <a id="google-calendar-btn"
+               href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=L%E1%BB%85+C%C6%B0%E1%BB%9Bi+Tr%E1%BA%A7n+V%C4%83n+%C4%90%E1%BA%A1t+%26+Nguy%E1%BB%85n+Th%E1%BB%8B+Th%C3%B9y+H%C6%B0%C6%A1ng&dates=20261227T040000Z/20261227T130000Z&details=Tr%C3%A2n+tr%E1%BB%8Dng+k%C3%ADnh+m%E1%BB%9Di+b%E1%BA%A1n+%C4%91%E1%BA%BFn+chung+vui+c%C3%B9ng+V%C4%83n+%C4%90%E1%BA%A1t+%26+Th%C3%B9y+H%C6%B0%C6%A1ng!"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 text-xs font-semibold text-burgundy hover:text-champagneDark transition">
+              <i data-lucide="calendar-plus" class="w-4 h-4 text-champagneDark"></i>
+              Lưu ngày vào Google Calendar
+            </a>
+          </div>
+        </div>
+
+        <!-- Đồng hồ đếm ngược 4 ô -->
+        <div class="reveal-item mt-6 grid grid-cols-4 gap-2.5 max-w-sm mx-auto">
+          <div class="bg-white/95 border border-champagne/40 rounded-2xl py-2.5 px-2 text-center shadow-sm">
+            <span id="cd-days" class="block font-serif text-2xl font-bold text-burgundy">00</span>
+            <span class="text-[10px] uppercase tracking-wider text-warmGray">Ngày</span>
+          </div>
+          <div class="bg-white/95 border border-champagne/40 rounded-2xl py-2.5 px-2 text-center shadow-sm">
+            <span id="cd-hours" class="block font-serif text-2xl font-bold text-burgundy">00</span>
+            <span class="text-[10px] uppercase tracking-wider text-warmGray">Giờ</span>
+          </div>
+          <div class="bg-white/95 border border-champagne/40 rounded-2xl py-2.5 px-2 text-center shadow-sm">
+            <span id="cd-minutes" class="block font-serif text-2xl font-bold text-burgundy">00</span>
+            <span class="text-[10px] uppercase tracking-wider text-warmGray">Phút</span>
+          </div>
+          <div class="bg-white/95 border border-champagne/40 rounded-2xl py-2.5 px-2 text-center shadow-sm">
+            <span id="cd-seconds" class="block font-serif text-2xl font-bold text-burgundy">00</span>
+            <span class="text-[10px] uppercase tracking-wider text-warmGray">Giây</span>
+          </div>
+        </div>
+
+        <!-- Đường dẫn mã thiệp -->
+        <div class="reveal-item mt-5 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-50 border border-sky-200/80 text-[11px] text-burgundy">
+          <i data-lucide="link-2" class="w-3.5 h-3.5 text-champagneDark"></i>
+          <span id="slug-display" class="font-medium">hwd.happyweddingday.vn/1126-vandat-thuyhuong</span>
+          <button onclick="copyInvitationLink()" class="ml-1 underline font-semibold hover:text-champagneDark">Sao chép</button>
+        </div>
+      </section>
+
+      <!-- Dải ruy băng chạy chữ mềm mại -->
+      <div class="bg-gradient-to-r from-sky-100/80 via-white to-sky-100/80 border-y border-champagne/25 py-2.5 overflow-hidden">
+        <div class="marquee-track text-xs tracking-[0.28em] uppercase text-burgundy/80 font-medium">
+          <span class="mx-6">Văn Đạt &amp; Thùy Hương</span>
+          <span class="text-champagneDark">✦</span>
+          <span class="mx-6">27 . 12 . 2026</span>
+          <span class="text-champagneDark">✦</span>
+          <span class="mx-6">Forever &amp; Always</span>
+          <span class="text-champagneDark">✦</span>
+          <span class="mx-6">Trân Trọng Kính Mời</span>
+          <span class="text-champagneDark">✦</span>
+          <span class="mx-6">Văn Đạt &amp; Thùy Hương</span>
+          <span class="text-champagneDark">✦</span>
+          <span class="mx-6">27 . 12 . 2026</span>
+          <span class="text-champagneDark">✦</span>
+          <span class="mx-6">Forever &amp; Always</span>
+          <span class="text-champagneDark">✦</span>
+          <span class="mx-6">Trân Trọng Kính Mời</span>
+          <span class="text-champagneDark">✦</span>
+        </div>
+      </div>
+
+      <!-- 2. LỜI NGỎ & THÔNG TIN HAI HỌ -->
+      <section class="py-12 px-6 sm:px-12 text-center relative">
+        <div class="reveal-item max-w-xl mx-auto">
+          <span class="text-xs uppercase tracking-[0.3em] text-champagneDark font-semibold">Trân Trọng Báo Tin</span>
+          <h3 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mt-1 mb-4">
+            Lời Ngỏ Hai Gia Đình
+          </h3>
+          <p class="text-sm sm:text-base text-warmGray leading-relaxed">
+            Sự hiện diện của Quý khách là niềm vinh hạnh lớn lao và là lời chúc phúc ý nghĩa nhất cho khởi đầu hành trình hạnh phúc của hai con chúng tôi.
+          </p>
+        </div>
+
+        <div class="reveal-item grid grid-cols-1 md:grid-cols-2 gap-6 mt-8 max-w-3xl mx-auto">
+          <!-- Nhà Trai -->
+          <div class="bg-cream/90 rounded-[28px] p-6 border border-champagne/35 shadow-sm relative">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-sky-100 text-burgundy text-[11px] font-semibold uppercase tracking-widest mb-3">
+              Nhà Trai
+            </span>
+            <p class="font-serif text-lg font-semibold text-charcoal">Ông: Trần Văn Dương</p>
+            <p class="font-serif text-lg font-semibold text-charcoal">Bà: Trần Thị Hoa</p>
+            <p id="groom-address" class="text-xs text-warmGray mt-2 leading-relaxed">
+              TDP Đặng Xá, xã Long Hưng, Tỉnh Hưng Yên
+            </p>
+            <div class="w-10 h-[1px] bg-champagne/50 mx-auto my-3"></div>
+            <p class="text-[11px] uppercase tracking-widest text-champagneDark">Chú Rể</p>
+            <p id="groom-fullname" class="font-script text-3xl text-burgundy mt-0.5">Trần Văn Đạt</p>
+          </div>
+
+          <!-- Nhà Gái -->
+          <div class="bg-cream/90 rounded-[28px] p-6 border border-champagne/35 shadow-sm relative">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-sky-100 text-burgundy text-[11px] font-semibold uppercase tracking-widest mb-3">
+              Nhà Gái
+            </span>
+            <p class="font-serif text-lg font-semibold text-charcoal">Ông: Nguyễn Đắc Hiên</p>
+            <p class="font-serif text-lg font-semibold text-charcoal">Bà: Trần Thị Thái</p>
+            <p id="bride-address" class="text-xs text-warmGray mt-2 leading-relaxed">
+              Thôn Mỹ Sơn, xã Ngự Thiên, Tỉnh Hưng Yên
+            </p>
+            <div class="w-10 h-[1px] bg-champagne/50 mx-auto my-3"></div>
+            <p class="text-[11px] uppercase tracking-widest text-champagneDark">Cô Dâu</p>
+            <p id="bride-fullname" class="font-script text-3xl text-burgundy mt-0.5">Nguyễn Thị Thùy Hương</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. ĐỊA ĐIỂM TỔ CHỨC & BẢN ĐỒ -->
+      <section class="py-10 px-6 sm:px-12 bg-gradient-to-b from-sky-50/70 to-white/60 border-y border-champagne/20">
+        <div class="reveal-item text-center max-w-xl mx-auto mb-8">
+          <span class="text-xs uppercase tracking-[0.3em] text-champagneDark font-semibold">Wedding Events</span>
+          <h3 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mt-1">
+            Thời Gian &amp; Địa Điểm
+          </h3>
+        </div>
+
+        <div class="reveal-item grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+          <!-- Tiệc Cưới Nhà Gái -->
+          <div class="bg-white rounded-[28px] p-6 border border-champagne/35 shadow-md flex flex-col justify-between text-center">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-sky-100 text-burgundy flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="heart" class="w-6 h-6"></i>
+              </div>
+              <h4 class="font-serif text-2xl font-bold text-charcoal">Lễ Vu Quy &amp; Tiệc Nhà Gái</h4>
+              <p class="text-xs font-semibold text-burgundy mt-2">10:00 • Chủ Nhật, 27/12/2026</p>
+              <p id="bride-venue" class="text-sm text-warmGray mt-2 leading-relaxed">
+                Tư gia nhà gái
+              </p>
+            </div>
+            <a href="https://maps.app.goo.gl/TuVkNseNa5vkMVddA" target="_blank" rel="noopener noreferrer"
+               class="mt-5 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-sky-50 hover:bg-burgundy text-burgundy hover:text-white border border-burgundy/30 text-xs font-semibold transition">
+              <i data-lucide="map-pin" class="w-4 h-4"></i>
+              Xem Bản Đồ Chỉ Đường
+            </a>
+          </div>
+
+          <!-- Tiệc Cưới Nhà Trai -->
+          <div class="bg-white rounded-[28px] p-6 border border-champagne/35 shadow-md flex flex-col justify-between text-center">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-sky-100 text-burgundy flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="sparkles" class="w-6 h-6"></i>
+              </div>
+              <h4 class="font-serif text-2xl font-bold text-charcoal">Lễ Thành Hôn &amp; Tiệc Nhà Trai</h4>
+              <p class="text-xs font-semibold text-burgundy mt-2">11:00 • Chủ Nhật, 27/12/2026</p>
+              <p id="groom-venue" class="text-sm text-warmGray mt-2 leading-relaxed">
+                Tư gia nhà trai
+              </p>
+            </div>
+            <a href="https://maps.app.goo.gl/941J1CknQ9jvkb4v9" target="_blank" rel="noopener noreferrer"
+               class="mt-5 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-burgundy hover:bg-charcoal text-white text-xs font-semibold shadow-sm transition">
+              <i data-lucide="map-pin" class="w-4 h-4"></i>
+              Xem Bản Đồ Chỉ Đường
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. ALBUM ẢNH CƯỚI SCRAPBOOK POLAROID -->
+      <section class="py-12 px-6 sm:px-12">
+        <div class="reveal-item text-center max-w-xl mx-auto mb-10">
+          <span class="text-xs uppercase tracking-[0.3em] text-champagneDark font-semibold">Our Sweet Memories</span>
+          <h3 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mt-1">
+            Album Khoảnh Khắc Hạnh Phúc
+          </h3>
+          <p class="text-xs sm:text-sm text-warmGray mt-2">Chạm vào từng bức ảnh để xem kích thước lớn</p>
+        </div>
+
+        <div class="reveal-item grid grid-cols-2 sm:grid-cols-3 gap-5 sm:gap-7 max-w-3xl mx-auto items-center">
+          <!-- Ảnh 1 -->
+          <div onclick="openLightbox(0)" class="polaroid-card relative cursor-pointer -rotate-2">
+            <div class="washi-tape"></div>
+            <div class="aspect-[3/4] rounded-lg overflow-hidden bg-sky-50">
+              <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=80" alt="Ảnh cưới 1" onerror="this.src='https://placehold.co/400x530/D9F1FC/1B495E?text=Photo+1'" class="w-full h-full object-cover" />
+            </div>
+            <p class="font-script text-xl text-center text-burgundy mt-2">Ngày chung đôi</p>
+          </div>
+
+          <!-- Ảnh 2 -->
+          <div onclick="openLightbox(1)" class="polaroid-card relative cursor-pointer rotate-2 sm:translate-y-4">
+            <div class="washi-tape" style="transform: translateX(-50%) rotate(4deg);"></div>
+            <div class="aspect-[3/4] rounded-lg overflow-hidden bg-sky-50">
+              <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=80" alt="Ảnh cưới 2" onerror="this.src='https://placehold.co/400x530/D9F1FC/1B495E?text=Photo+2'" class="w-full h-full object-cover" />
+            </div>
+            <p class="font-script text-xl text-center text-burgundy mt-2">Nắm tay đi khắp thế gian</p>
+          </div>
+
+          <!-- Ảnh 3 -->
+          <div onclick="openLightbox(2)" class="polaroid-card relative cursor-pointer -rotate-1 col-span-2 sm:col-span-1 max-w-[240px] sm:max-w-none mx-auto w-full">
+            <div class="washi-tape"></div>
+            <div class="aspect-[3/4] rounded-lg overflow-hidden bg-sky-50">
+              <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=700&q=80" alt="Ảnh cưới 3" onerror="this.src='https://placehold.co/400x530/D9F1FC/1B495E?text=Photo+3'" class="w-full h-full object-cover" />
+            </div>
+            <p class="font-script text-xl text-center text-burgundy mt-2">Ánh mắt trao nhau</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. SỔ LƯU BÚT & XÁC NHẬN THAM DỰ (RSVP) -->
+      <section id="rsvp" class="py-12 px-6 sm:px-12 bg-gradient-to-b from-white/50 to-sky-100/60 border-t border-champagne/25">
+        <div class="reveal-item text-center max-w-xl mx-auto mb-8">
+          <span class="text-xs uppercase tracking-[0.3em] text-champagneDark font-semibold">RSVP &amp; Wishes</span>
+          <h3 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mt-1">
+            Xác Nhận Tham Dự &amp; Gửi Lời Chúc
+          </h3>
+        </div>
+
+        <div class="reveal-item grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+          <!-- Form gửi lời chúc -->
+          <form onsubmit="handleWishSubmit(event)" class="bg-white rounded-[28px] p-6 border border-champagne/35 shadow-sm space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-charcoal mb-1">Tên của bạn *</label>
+              <input id="guest-name" type="text" required placeholder="Nhập tên khách mời..."
+                     class="w-full px-4 py-2.5 rounded-2xl bg-sky-50/70 border border-sky-200 text-sm focus:outline-none focus:border-burgundy" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-charcoal mb-1">Bạn sẽ tham dự chứ?</label>
+              <select id="guest-attend"
+                      class="w-full px-4 py-2.5 rounded-2xl bg-sky-50/70 border border-sky-200 text-sm focus:outline-none focus:border-burgundy">
+                <option value="Chắc chắn tham dự">Chắc chắn sẽ đến chung vui</option>
+                <option value="Tham dự cùng người thân">Tham dự cùng gia đình / người thương</option>
+                <option value="Gửi lời chúc từ xa">Tiếc quá, mình xin gửi lời chúc từ xa</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-charcoal mb-1">Lời chúc gửi tới cô dâu &amp; chú rể *</label>
+              <textarea id="guest-message" rows="3" required placeholder="Viết lời chúc ngọt ngào của bạn..."
+                        class="w-full px-4 py-2.5 rounded-2xl bg-sky-50/70 border border-sky-200 text-sm focus:outline-none focus:border-burgundy"></textarea>
+            </div>
+
+            <button type="submit"
+                    class="w-full py-3 rounded-full bg-burgundy hover:bg-charcoal text-white text-xs font-semibold uppercase tracking-widest shadow-md transition">
+              Gửi Lời Chúc Mừng
+            </button>
+          </form>
+
+          <!-- Danh sách lời chúc -->
+          <div class="bg-white/90 rounded-[28px] p-6 border border-champagne/35 shadow-sm flex flex-col">
+            <div class="flex items-center justify-between mb-3 pb-2 border-b border-sky-100">
+              <span class="text-xs font-semibold uppercase tracking-wider text-burgundy">Sổ Lưu Bút Trực Tuyến</span>
+              <span id="wish-count" class="text-xs px-2.5 py-0.5 rounded-full bg-sky-100 text-burgundy font-semibold">3 lời chúc</span>
+            </div>
+            <div id="wishes-list" class="space-y-3 max-h-72 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
+        <!-- Nút mở hộp mừng cưới -->
+        <div class="reveal-item text-center mt-10">
+          <button onclick="toggleGiftModal(true)"
+                  class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-burgundy to-sky-700 text-white text-xs font-semibold uppercase tracking-widest shadow-lg hover:shadow-xl transition transform hover:-translate-y-0.5">
+            <i data-lucide="gift" class="w-4 h-4 text-amber-200"></i>
+            Gửi Quà Mừng Cưới Online
+          </button>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="py-8 px-6 text-center bg-white/95 border-t border-champagne/25">
+        <p id="footer-names" class="font-script text-3xl text-burgundy">Văn Đạt &amp; Thùy Hương</p>
+        <p class="text-[11px] uppercase tracking-[0.28em] text-warmGray mt-1">Thank You For Being Part Of Our Story</p>
+      </footer>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       CÁC NÚT ĐIỀU KHIỂN NỔI (NHẠC & TÙY CHỈNH NHANH)
+       ========================================================= -->
+  <div class="fixed bottom-5 right-5 z-50 flex flex-col gap-3">
+    <!-- Nút bật/tắt nhạc -->
+    <button id="music-toggle-btn" onclick="toggleMusic()" title="Bật / Tắt nhạc nền"
+            class="w-12 h-12 rounded-full bg-white/95 text-burgundy border border-champagne/50 shadow-lg flex items-center justify-center hover:scale-105 transition">
+      <i id="music-icon" data-lucide="music" class="w-5 h-5"></i>
+    </button>
+
+    <!-- Nút mở bảng chỉnh sửa thông tin thiệp -->
+    <button onclick="toggleEditModal(true)" title="Tùy chỉnh thông tin thiệp"
+            class="w-12 h-12 rounded-full bg-burgundy text-white border border-champagne/50 shadow-lg flex items-center justify-center hover:scale-105 transition">
+      <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       MODAL HỘP MỪNG CƯỚI (QR CODE)
+       ========================================================= -->
+  <div id="gift-modal" class="fixed inset-0 z-[110] hidden items-center justify-center bg-charcoal/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-[32px] max-w-md w-full p-6 sm:p-8 border border-champagne/50 shadow-2xl relative text-center">
+      <button onclick="toggleGiftModal(false)" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-sky-50 text-charcoal flex items-center justify-center hover:bg-sky-100">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <span class="text-[11px] uppercase tracking-[0.25em] text-champagneDark font-semibold">Wedding Gift</span>
+      <h4 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal mt-1 mb-4">Hộp Mừng Cưới</h4>
+
+      <div class="grid grid-cols-2 gap-4">
+        <div class="bg-sky-50/80 rounded-2xl p-3.5 border border-sky-200">
+          <p class="text-xs font-bold text-burgundy mb-2">Mừng Chú Rể</p>
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=STK-TRAN-VAN-DAT-27122026"
+               alt="QR Chú Rể"
+               onerror="this.src='https://placehold.co/160x160/D9F1FC/1B495E?text=QR+Chu+Re'"
+               class="w-28 h-28 mx-auto rounded-xl bg-white p-1.5 border border-sky-100" />
+          <p class="text-[11px] font-semibold text-charcoal mt-2">TRAN VAN DAT</p>
+          <p class="text-[10px] text-warmGray">Vietcombank • 1026112026</p>
+        </div>
+
+        <div class="bg-sky-50/80 rounded-2xl p-3.5 border border-sky-200">
+          <p class="text-xs font-bold text-burgundy mb-2">Mừng Cô Dâu</p>
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=STK-NGUYEN-THI-THUY-HUONG-27122026"
+               alt="QR Cô Dâu"
+               onerror="this.src='https://placehold.co/160x160/D9F1FC/1B495E?text=QR+Co+Dau'"
+               class="w-28 h-28 mx-auto rounded-xl bg-white p-1.5 border border-sky-100" />
+          <p class="text-[11px] font-semibold text-charcoal mt-2">NGUYEN THI THUY HUONG</p>
+          <p class="text-[10px] text-warmGray">Techcombank • 1903261126</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL CHỈNH SỬA NHANH THÔNG TIN THIỆP
+       ========================================================= -->
+  <div id="edit-modal" class="fixed inset-0 z-[110] hidden items-center justify-center bg-charcoal/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-[32px] max-w-md w-full p-6 sm:p-7 border border-champagne/50 shadow-2xl relative">
+      <button onclick="toggleEditModal(false)" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-sky-50 text-charcoal flex items-center justify-center hover:bg-sky-100">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <h4 class="font-serif text-2xl font-bold text-charcoal mb-4">Tùy Chỉnh Thông Tin Thiệp</h4>
+      <form onsubmit="saveCustomData(event)" class="space-y-3">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold text-warmGray mb-1">Tên Chú Rể</label>
+            <input id="edit-groom" type="text" value="Văn Đạt" class="w-full px-3 py-2 rounded-xl border border-sky-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-warmGray mb-1">Tên Cô Dâu</label>
+            <input id="edit-bride" type="text" value="Thùy Hương" class="w-full px-3 py-2 rounded-xl border border-sky-200 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-warmGray mb-1">Mã Thiệp (Slug)</label>
+          <input id="edit-slug" type="text" value="1126-vandat-thuyhuong" class="w-full px-3 py-2 rounded-xl border border-sky-200 text-sm" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-warmGray mb-1">Thời gian hiển thị</label>
+          <input id="edit-time" type="text" value="11:00 • Chủ Nhật, 27/12/2026" class="w-full px-3 py-2 rounded-xl border border-sky-200 text-sm" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-warmGray mb-1">Chọn file nhạc MP3 từ máy (Nghe thử ngay)</label>
+          <input id="edit-mp3-file" type="file" accept="audio/*" onchange="handleLocalAudioUpload(event)" class="w-full text-xs text-warmGray file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-sky-100 file:text-burgundy hover:file:bg-sky-200 cursor-pointer" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-warmGray mb-1">Hoặc dán link file nhạc (.mp3 / .m4a)</label>
+          <input id="edit-mp3-url" type="text" placeholder="Ví dụ: nhac-cuoi.mp3 hoặc https://.../bai-hat.mp3" value="nhac-cuoi.mp3" class="w-full px-3 py-2 rounded-xl border border-sky-200 text-sm" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-full bg-burgundy text-white text-xs font-semibold uppercase tracking-widest mt-2">
+          Áp Dụng Thay Đổi
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       LIGHTBOX XEM ẢNH PHÓNG TO
+       ========================================================= -->
+  <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 z-[120] hidden items-center justify-center bg-charcoal/85 backdrop-blur-md p-4">
+    <img id="lightbox-img" src="" alt="Ảnh phóng to" class="max-h-[85vh] max-w-full rounded-2xl shadow-2xl border-2 border-white/80" />
+  </div>
+
+  <!-- =========================================================
+       THÔNG BÁO TOAST NHẸ NHÀNG
+       ========================================================= -->
+  <div id="toast-box" class="fixed top-5 left-1/2 -translate-x-1/2 z-[130] px-5 py-2.5 rounded-full bg-charcoal text-white text-xs font-medium shadow-xl opacity-0 pointer-events-none transition-opacity duration-300">
+    Đã sao chép liên kết thiệp!
+  </div>
+
+  <!-- Trình phát nhạc nền HTML5 Audio (luôn phát có tiếng 100%) -->
+  <audio id="bg-audio-player" loop preload="auto" crossorigin="anonymous">
+    <source id="bg-audio-source" src="nhac-cuoi.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script>
+    // ==========================================
+    // 1. DỮ LIỆU THIỆP CƯỚI MẶC ĐỊNH
+    // ==========================================
+    const weddingData = {
+      groom: "Văn Đạt",
+      bride: "Thùy Hương",
+      slug: "1126-vandat-thuyhuong",
+      timeDisplay: "11:00 • Chủ Nhật, 27/12/2026",
+      dateISO: "2026-12-27T11:00:00+07:00",
+      // Đổi thành tên file nhạc của bạn (ví dụ: "nhac-cuoi.mp3") khi tải lên host cùng index.html
+      audioUrl: "nhac-cuoi.mp3",
+      photos: [
+        "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1200&q=85"
+      ]
+    };
+
+    const wishes = [
+      {
+        name: "Minh Anh & Hoàng Nam",
+        attend: "Chắc chắn tham dự",
+        message: "Chúc Văn Đạt và Thùy Hương trăm năm hạnh phúc, sớm đón thiên thần nhỏ nhé!"
+      },
+      {
+        name: "Thanh Trúc",
+        attend: "Chắc chắn tham dự",
+        message: "Thiệp màu xanh trời đẹp quá! Hẹn gặp hai bạn trong ngày trọng đại nhé."
+      },
+      {
+        name: "Gia Đình Bác Hùng",
+        attend: "Tham dự cùng người thân",
+        message: "Chúc hai con luôn yêu thương, đồng hành và gắn bó trọn đời bên nhau."
+      }
+    ];
+
+    // ==========================================
+    // 2. MỞ PHONG BÌ 3D & HIỆU ỨNG CÁNH HOA BAY
+    // ==========================================
+    let envelopeOpened = false;
+
+    function openWeddingEnvelope() {
+      if (envelopeOpened) return;
+      envelopeOpened = true;
+
+      const wrapper = document.getElementById('envelope-wrapper');
+      const overlay = document.getElementById('envelope-overlay');
+
+      // Mở nắp phong bì 3D & đẩy tấm thiệp lên
+      if (wrapper) wrapper.classList.add('is-open');
+
+      // Bung cánh hoa & phát nhạc MP3
+      spawnPetals(24);
+      startBackgroundMusic();
+
+      // Ẩn màn phong bì sau khi hoàn tất chuyển động
+      setTimeout(() => {
+        if (overlay) overlay.classList.add('hidden-overlay');
+        triggerVisibleElements();
+      }, 1350);
+    }
+
+    function spawnPetals(count = 16) {
+      const colors = ['#7CCCEB', '#A2E0F8', '#E2C378', '#FFFFFF'];
+      for (let i = 0; i < count; i++) {
+        const petal = document.createElement('div');
+        petal.className = 'floating-petal';
+        const size = Math.random() * 10 + 8;
+        const left = Math.random() * 100;
+        const duration = Math.random() * 3.5 + 3.5;
+        const delay = Math.random() * 0.8;
+        const color = colors[Math.floor(Math.random() * colors.length)];
+
+        petal.style.left = `${left}vw`;
+        petal.style.width = `${size}px`;
+        petal.style.height = `${size * 0.65}px`;
+        petal.style.backgroundColor = color;
+        petal.style.borderRadius = '60% 40% 60% 40%';
+        petal.style.animationDuration = `${duration}s`;
+        petal.style.animationDelay = `${delay}s`;
+
+        document.body.appendChild(petal);
+        setTimeout(() => petal.remove(), (duration + delay) * 1000);
+      }
+    }
+
+    // ==========================================
+    // 3. NHẠC NỀN MP3 (HTML5 AUDIO - PHÁT CÓ TIẾNG 100%)
+    // ==========================================
+    let isPlayingMusic = false;
+
+    function startBackgroundMusic() {
+      const audioEl = document.getElementById('bg-audio-player');
+      if (!audioEl) return;
+
+      audioEl.muted = false;
+      audioEl.volume = 0.85;
+      const playPromise = audioEl.play();
+
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          isPlayingMusic = true;
+          updateMusicIcon();
+        }).catch(err => {
+          console.log('Trình duyệt tạm chặn tự phát:', err);
+          isPlayingMusic = false;
+          updateMusicIcon();
+        });
+      }
+    }
+
+    function toggleMusic() {
+      const audioEl = document.getElementById('bg-audio-player');
+      if (!audioEl) return;
+
+      if (isPlayingMusic && !audioEl.paused) {
+        audioEl.pause();
+        isPlayingMusic = false;
+        updateMusicIcon();
+      } else {
+        startBackgroundMusic();
+      }
+    }
+
+    // Cho phép chọn file MP3 trực tiếp từ điện thoại/máy tính để nghe ngay
+    function handleLocalAudioUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const objectUrl = URL.createObjectURL(file);
+      const audioEl = document.getElementById('bg-audio-player');
+      const sourceEl = document.getElementById('bg-audio-source');
+
+      if (audioEl && sourceEl) {
+        sourceEl.src = objectUrl;
+        audioEl.load();
+        startBackgroundMusic();
+        showToast('Đã nạp bài hát: ' + file.name);
+      }
+    }
+
+    function updateMusicIcon() {
+      const btn = document.getElementById('music-toggle-btn');
+      if (!btn) return;
+
+      if (isPlayingMusic) {
+        btn.classList.add('animate-spin-slow', 'ring-2', 'ring-champagne');
+      } else {
+        btn.classList.remove('animate-spin-slow', 'ring-2', 'ring-champagne');
+      }
+    }
+
+    // ==========================================
+    // 4. ĐỒNG HỒ ĐẾM NGƯỢC
+    // ==========================================
+    function updateCountdown() {
+      const daysEl = document.getElementById('cd-days');
+      const hoursEl = document.getElementById('cd-hours');
+      const minutesEl = document.getElementById('cd-minutes');
+      const secondsEl = document.getElementById('cd-seconds');
+      if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
+
+      const target = new Date(weddingData.dateISO).getTime();
+      const now = Date.now();
+      const diff = target - now;
+
+      if (diff <= 0) {
+        daysEl.textContent = "00";
+        hoursEl.textContent = "00";
+        minutesEl.textContent = "00";
+        secondsEl.textContent = "00";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      daysEl.textContent = String(days).padStart(2, '0');
+      hoursEl.textContent = String(hours).padStart(2, '0');
+      minutesEl.textContent = String(minutes).padStart(2, '0');
+      secondsEl.textContent = String(seconds).padStart(2, '0');
+    }
+    setInterval(updateCountdown, 1000);
+
+    // ==========================================
+    // 5. HIỂN THỊ DỮ LIỆU & SỔ LƯU BÚT
+    // ==========================================
+    function renderCardData() {
+      const pairText = `${weddingData.groom} & ${weddingData.bride}`;
+      const initials = `${weddingData.groom.trim().split(' ').pop()[0] || 'Đ'}&${weddingData.bride.trim().split(' ').pop()[0] || 'H'}`;
+
+      const envNames = document.getElementById('env-couple-names');
+      const envMono = document.getElementById('env-monogram');
+      const heroNames = document.getElementById('hero-names');
+      const footerNames = document.getElementById('footer-names');
+      const timeDisplay = document.getElementById('event-time-display');
+      const slugDisplay = document.getElementById('slug-display');
+
+      if (envNames) envNames.textContent = pairText;
+      if (envMono) envMono.textContent = initials.toUpperCase();
+      if (heroNames) heroNames.innerHTML = `${weddingData.groom} <span class="text-champagneDark text-4xl sm:text-6xl">&amp;</span> ${weddingData.bride}`;
+      if (footerNames) footerNames.textContent = pairText;
+      if (timeDisplay) timeDisplay.textContent = weddingData.timeDisplay;
+      if (slugDisplay) slugDisplay.textContent = `hwd.happyweddingday.vn/${weddingData.slug}`;
+    }
+
+    function renderWishes() {
+      const listEl = document.getElementById('wishes-list');
+      const countEl = document.getElementById('wish-count');
+      if (!listEl) return;
+
+      if (countEl) countEl.textContent = `${wishes.length} lời chúc`;
+      listEl.innerHTML = wishes.map(item => `
+        <div class="p-3.5 rounded-2xl bg-sky-50/75 border border-sky-100">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-xs font-bold text-charcoal">${escapeHtml(item.name)}</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-white text-burgundy border border-sky-200">${escapeHtml(item.attend)}</span>
+          </div>
+          <p class="text-xs text-warmGray leading-relaxed">${escapeHtml(item.message)}</p>
+        </div>
+      `).join('');
+    }
+
+    function handleWishSubmit(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('guest-name');
+      const attendInput = document.getElementById('guest-attend');
+      const msgInput = document.getElementById('guest-message');
+
+      if (!nameInput.value.trim() || !msgInput.value.trim()) return;
+
+      wishes.unshift({
+        name: nameInput.value.trim(),
+        attend: attendInput.value,
+        message: msgInput.value.trim()
+      });
+
+      renderWishes();
+      nameInput.value = '';
+      msgInput.value = '';
+      spawnPetals(10);
+      showToast('Cảm ơn bạn đã gửi lời chúc tới cặp đôi!');
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    // ==========================================
+    // 6. MODAL, LIGHTBOX, COPY LINK & SCROLL
+    // ==========================================
+    function toggleGiftModal(show) {
+      const modal = document.getElementById('gift-modal');
+      if (!modal) return;
+      modal.classList.toggle('hidden', !show);
+      modal.classList.toggle('flex', show);
+    }
+
+    function toggleEditModal(show) {
+      const modal = document.getElementById('edit-modal');
+      if (!modal) return;
+      modal.classList.toggle('hidden', !show);
+      modal.classList.toggle('flex', show);
+    }
+
+    function saveCustomData(e) {
+      e.preventDefault();
+      weddingData.groom = document.getElementById('edit-groom').value.trim() || "Văn Đạt";
+      weddingData.bride = document.getElementById('edit-bride').value.trim() || "Thùy Hương";
+      weddingData.slug = document.getElementById('edit-slug').value.trim() || "1126-vandat-thuyhuong";
+      weddingData.timeDisplay = document.getElementById('edit-time').value.trim() || "11:00 • Chủ Nhật, 27/12/2026";
+
+      const newMp3Url = document.getElementById('edit-mp3-url').value.trim();
+      if (newMp3Url && newMp3Url !== weddingData.audioUrl) {
+        weddingData.audioUrl = newMp3Url;
+        const audioEl = document.getElementById('bg-audio-player');
+        const sourceEl = document.getElementById('bg-audio-source');
+        if (audioEl && sourceEl) {
+          sourceEl.src = newMp3Url;
+          audioEl.load();
+          startBackgroundMusic();
+        }
+      }
+
+      renderCardData();
+      toggleEditModal(false);
+      showToast('Đã cập nhật thông tin & nhạc nền thiệp cưới!');
+    }
+
+    function openLightbox(index) {
+      const modal = document.getElementById('lightbox-modal');
+      const img = document.getElementById('lightbox-img');
+      if (!modal || !img) return;
+      img.src = weddingData.photos[index] || weddingData.photos[0];
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyInvitationLink() {
+      const linkText = `https://hwd.happyweddingday.vn/${weddingData.slug}`;
+      const tempInput = document.createElement('input');
+      tempInput.value = linkText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('Đã sao chép: ' + linkText);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-box');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0');
+      }, 2800);
+    }
+
+    function triggerVisibleElements() {
+      document.querySelectorAll('.reveal-item').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.95) {
+          el.classList.add('is-visible');
+        }
+      });
+    }
+
+    function initScrollReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal-item').forEach(el => observer.observe(el));
+
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        const bar = document.getElementById('scroll-progress');
+        if (bar) bar.style.width = `${progress}%`;
+      }, { passive: true });
+    }
+
+    // Khởi chạy toàn bộ trang
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        renderCardData();
+        updateCountdown();
+        renderWishes();
+        initScrollReveal();
+      } catch (err) {
+        console.error('Lỗi khởi tạo:', err);
+      }
+    });
+  </script>
+</body>
+</html>
