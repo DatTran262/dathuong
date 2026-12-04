@@ -518,13 +518,6 @@
             <span class="text-[10px] uppercase tracking-wider text-warmGray">Giây</span>
           </div>
         </div>
-
-        <!-- Đường dẫn mã thiệp -->
-        <div class="reveal-item mt-5 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-50 border border-sky-200/80 text-[11px] text-burgundy">
-          <i data-lucide="link-2" class="w-3.5 h-3.5 text-champagneDark"></i>
-          <span id="slug-display" class="font-medium">hwd.happyweddingday.vn/1126-vandat-thuyhuong</span>
-          <button onclick="copyInvitationLink()" class="ml-1 underline font-semibold hover:text-champagneDark">Sao chép</button>
-        </div>
       </section>
 
       <!-- Dải ruy băng chạy chữ mềm mại -->
@@ -787,19 +780,12 @@
   </main>
 
   <!-- =========================================================
-       CÁC NÚT ĐIỀU KHIỂN NỔI (NHẠC & TÙY CHỈNH NHANH)
+       NÚT ĐIỀU KHIỂN NỔI (BẬT/TẮT NHẠC NỀN)
        ========================================================= -->
-  <div class="fixed bottom-5 right-5 z-50 flex flex-col gap-3">
-    <!-- Nút bật/tắt nhạc -->
+  <div class="fixed bottom-5 right-5 z-50">
     <button id="music-toggle-btn" onclick="toggleMusic()" title="Bật / Tắt nhạc nền"
             class="w-12 h-12 rounded-full bg-white/95 text-burgundy border border-champagne/50 shadow-lg flex items-center justify-center hover:scale-105 transition">
       <i id="music-icon" data-lucide="music" class="w-5 h-5"></i>
-    </button>
-
-    <!-- Nút mở bảng chỉnh sửa thông tin thiệp -->
-    <button onclick="toggleEditModal(true)" title="Tùy chỉnh thông tin thiệp"
-            class="w-12 h-12 rounded-full bg-burgundy text-white border border-champagne/50 shadow-lg flex items-center justify-center hover:scale-105 transition">
-      <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
     </button>
   </div>
 
@@ -823,7 +809,7 @@
                onerror="this.src='https://placehold.co/160x160/D9F1FC/1B495E?text=QR+Chu+Re'"
                class="w-28 h-28 mx-auto rounded-xl bg-white p-1.5 border border-sky-100" />
           <p class="text-[11px] font-semibold text-charcoal mt-2">TRAN VAN DAT</p>
-          <p class="text-[10px] text-warmGray">Vietcombank • 1026112026</p>
+          <p class="text-[10px] text-warmGray">BIDV • 1026112026</p>
         </div>
 
         <div class="bg-sky-50/80 rounded-2xl p-3.5 border border-sky-200">
@@ -833,53 +819,9 @@
                onerror="this.src='https://placehold.co/160x160/D9F1FC/1B495E?text=QR+Co+Dau'"
                class="w-28 h-28 mx-auto rounded-xl bg-white p-1.5 border border-sky-100" />
           <p class="text-[11px] font-semibold text-charcoal mt-2">NGUYEN THI THUY HUONG</p>
-          <p class="text-[10px] text-warmGray">Techcombank • 1903261126</p>
+          <p class="text-[10px] text-warmGray">Vietin Bank • 1903261126</p>
         </div>
       </div>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       MODAL CHỈNH SỬA NHANH THÔNG TIN THIỆP
-       ========================================================= -->
-  <div id="edit-modal" class="fixed inset-0 z-[110] hidden items-center justify-center bg-charcoal/50 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-[32px] max-w-md w-full p-6 sm:p-7 border border-champagne/50 shadow-2xl relative">
-      <button onclick="toggleEditModal(false)" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-sky-50 text-charcoal flex items-center justify-center hover:bg-sky-100">
-        <i data-lucide="x" class="w-4 h-4"></i>
-      </button>
-
-      <h4 class="font-serif text-2xl font-bold text-charcoal mb-4">Tùy Chỉnh Thông Tin Thiệp</h4>
-      <form onsubmit="saveCustomData(event)" class="space-y-3">
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-[11px] font-semibold text-warmGray mb-1">Tên Chú Rể</label>
-            <input id="edit-groom" type="text" value="Văn Đạt" class="w-full px-3 py-2 rounded-xl border border-sky-200 text-sm" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-semibold text-warmGray mb-1">Tên Cô Dâu</label>
-            <input id="edit-bride" type="text" value="Thùy Hương" class="w-full px-3 py-2 rounded-xl border border-sky-200 text-sm" />
-          </div>
-        </div>
-        <div>
-          <label class="block text-[11px] font-semibold text-warmGray mb-1">Mã Thiệp (Slug)</label>
-          <input id="edit-slug" type="text" value="1126-vandat-thuyhuong" class="w-full px-3 py-2 rounded-xl border border-sky-200 text-sm" />
-        </div>
-        <div>
-          <label class="block text-[11px] font-semibold text-warmGray mb-1">Thời gian hiển thị</label>
-          <input id="edit-time" type="text" value="11:00 • Chủ Nhật, 27/12/2026" class="w-full px-3 py-2 rounded-xl border border-sky-200 text-sm" />
-        </div>
-        <div>
-          <label class="block text-[11px] font-semibold text-warmGray mb-1">Chọn file nhạc MP3 từ máy (Nghe thử ngay)</label>
-          <input id="edit-mp3-file" type="file" accept="audio/*" onchange="handleLocalAudioUpload(event)" class="w-full text-xs text-warmGray file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-sky-100 file:text-burgundy hover:file:bg-sky-200 cursor-pointer" />
-        </div>
-        <div>
-          <label class="block text-[11px] font-semibold text-warmGray mb-1">Hoặc dán link file nhạc (.mp3 / .m4a)</label>
-          <input id="edit-mp3-url" type="text" placeholder="Ví dụ: nhac-cuoi.mp3 hoặc https://.../bai-hat.mp3" value="nhac-cuoi.mp3" class="w-full px-3 py-2 rounded-xl border border-sky-200 text-sm" />
-        </div>
-        <button type="submit" class="w-full py-2.5 rounded-full bg-burgundy text-white text-xs font-semibold uppercase tracking-widest mt-2">
-          Áp Dụng Thay Đổi
-        </button>
-      </form>
     </div>
   </div>
 
@@ -894,10 +836,10 @@
        THÔNG BÁO TOAST NHẸ NHÀNG
        ========================================================= -->
   <div id="toast-box" class="fixed top-5 left-1/2 -translate-x-1/2 z-[130] px-5 py-2.5 rounded-full bg-charcoal text-white text-xs font-medium shadow-xl opacity-0 pointer-events-none transition-opacity duration-300">
-    Đã sao chép liên kết thiệp!
+    Đã gửi lời chúc!
   </div>
 
-  <!-- Trình phát nhạc nền HTML5 Audio (luôn phát có tiếng 100%) -->
+  <!-- Trình phát nhạc nền HTML5 Audio -->
   <audio id="bg-audio-player" loop preload="auto" crossorigin="anonymous">
     <source id="bg-audio-source" src="nhac-cuoi.mp3" type="audio/mpeg" />
   </audio>
@@ -909,10 +851,8 @@
     const weddingData = {
       groom: "Văn Đạt",
       bride: "Thùy Hương",
-      slug: "1126-vandat-thuyhuong",
       timeDisplay: "11:00 • Chủ Nhật, 27/12/2026",
       dateISO: "2026-12-27T11:00:00+07:00",
-      // Đổi thành tên file nhạc của bạn (ví dụ: "nhac-cuoi.mp3") khi tải lên host cùng index.html
       audioUrl: "nhac-cuoi.mp3",
       photos: [
         "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=85",
@@ -951,14 +891,11 @@
       const wrapper = document.getElementById('envelope-wrapper');
       const overlay = document.getElementById('envelope-overlay');
 
-      // Mở nắp phong bì 3D & đẩy tấm thiệp lên
       if (wrapper) wrapper.classList.add('is-open');
 
-      // Bung cánh hoa & phát nhạc MP3
       spawnPetals(24);
       startBackgroundMusic();
 
-      // Ẩn màn phong bì sau khi hoàn tất chuyển động
       setTimeout(() => {
         if (overlay) overlay.classList.add('hidden-overlay');
         triggerVisibleElements();
@@ -990,7 +927,7 @@
     }
 
     // ==========================================
-    // 3. NHẠC NỀN MP3 (HTML5 AUDIO - PHÁT CÓ TIẾNG 100%)
+    // 3. NHẠC NỀN MP3 (HTML5 AUDIO)
     // ==========================================
     let isPlayingMusic = false;
 
@@ -1024,23 +961,6 @@
         updateMusicIcon();
       } else {
         startBackgroundMusic();
-      }
-    }
-
-    // Cho phép chọn file MP3 trực tiếp từ điện thoại/máy tính để nghe ngay
-    function handleLocalAudioUpload(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-
-      const objectUrl = URL.createObjectURL(file);
-      const audioEl = document.getElementById('bg-audio-player');
-      const sourceEl = document.getElementById('bg-audio-source');
-
-      if (audioEl && sourceEl) {
-        sourceEl.src = objectUrl;
-        audioEl.load();
-        startBackgroundMusic();
-        showToast('Đã nạp bài hát: ' + file.name);
       }
     }
 
@@ -1101,14 +1021,12 @@
       const heroNames = document.getElementById('hero-names');
       const footerNames = document.getElementById('footer-names');
       const timeDisplay = document.getElementById('event-time-display');
-      const slugDisplay = document.getElementById('slug-display');
 
       if (envNames) envNames.textContent = pairText;
       if (envMono) envMono.textContent = initials.toUpperCase();
       if (heroNames) heroNames.innerHTML = `${weddingData.groom} <span class="text-champagneDark text-4xl sm:text-6xl">&amp;</span> ${weddingData.bride}`;
       if (footerNames) footerNames.textContent = pairText;
       if (timeDisplay) timeDisplay.textContent = weddingData.timeDisplay;
-      if (slugDisplay) slugDisplay.textContent = `hwd.happyweddingday.vn/${weddingData.slug}`;
     }
 
     function renderWishes() {
@@ -1156,44 +1074,13 @@
     }
 
     // ==========================================
-    // 6. MODAL, LIGHTBOX, COPY LINK & SCROLL
+    // 6. MODAL, LIGHTBOX & SCROLL
     // ==========================================
     function toggleGiftModal(show) {
       const modal = document.getElementById('gift-modal');
       if (!modal) return;
       modal.classList.toggle('hidden', !show);
       modal.classList.toggle('flex', show);
-    }
-
-    function toggleEditModal(show) {
-      const modal = document.getElementById('edit-modal');
-      if (!modal) return;
-      modal.classList.toggle('hidden', !show);
-      modal.classList.toggle('flex', show);
-    }
-
-    function saveCustomData(e) {
-      e.preventDefault();
-      weddingData.groom = document.getElementById('edit-groom').value.trim() || "Văn Đạt";
-      weddingData.bride = document.getElementById('edit-bride').value.trim() || "Thùy Hương";
-      weddingData.slug = document.getElementById('edit-slug').value.trim() || "1126-vandat-thuyhuong";
-      weddingData.timeDisplay = document.getElementById('edit-time').value.trim() || "11:00 • Chủ Nhật, 27/12/2026";
-
-      const newMp3Url = document.getElementById('edit-mp3-url').value.trim();
-      if (newMp3Url && newMp3Url !== weddingData.audioUrl) {
-        weddingData.audioUrl = newMp3Url;
-        const audioEl = document.getElementById('bg-audio-player');
-        const sourceEl = document.getElementById('bg-audio-source');
-        if (audioEl && sourceEl) {
-          sourceEl.src = newMp3Url;
-          audioEl.load();
-          startBackgroundMusic();
-        }
-      }
-
-      renderCardData();
-      toggleEditModal(false);
-      showToast('Đã cập nhật thông tin & nhạc nền thiệp cưới!');
     }
 
     function openLightbox(index) {
@@ -1224,17 +1111,6 @@
       modal.classList.add('hidden');
       modal.classList.remove('flex');
       if (img) img.src = '';
-    }
-
-    function copyInvitationLink() {
-      const linkText = `https://hwd.happyweddingday.vn/${weddingData.slug}`;
-      const tempInput = document.createElement('input');
-      tempInput.value = linkText;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      document.execCommand('copy');
-      document.body.removeChild(tempInput);
-      showToast('Đã sao chép: ' + linkText);
     }
 
     function showToast(msg) {
