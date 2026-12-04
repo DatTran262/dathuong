@@ -563,20 +563,20 @@
 
         <div class="reveal-item grid grid-cols-1 md:grid-cols-2 gap-6 mt-8 max-w-3xl mx-auto">
           <!-- Nhà Trai -->
-          <div class="bg-cream/90 rounded-[28px] p-6 border border-champagne/35 shadow-sm relative">
-            <span class="inline-block px-3.5 py-1 rounded-full bg-sky-100 text-burgundy text-[11px] font-semibold uppercase tracking-widest mb-3">
+          <div class="bg-cream/90 rounded-[28px] p-6 border border-champagne/35 shadow-sm relative flex flex-col items-center text-center">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-sky-100 text-burgundy text-[11px] font-semibold uppercase tracking-widest mb-4">
               Nhà Trai
             </span>
 
             <!-- Khung ảnh chân dung Chú Rể -->
-            <div onclick="openLightboxByUrl(weddingData.groomPhoto)" class="cursor-pointer group relative mb-4">
-              <div class="w-36 h-44 sm:w-40 sm:h-48 arch-frame p-1.5 bg-gradient-to-b from-champagne/50 via-sky-100 to-white shadow-md transition duration-500 group-hover:scale-105">
+            <div onclick="openPortraitLightbox(this)" class="cursor-pointer group relative mx-auto mb-5">
+              <div class="w-36 h-44 sm:w-40 sm:h-48 mx-auto arch-frame p-1.5 bg-gradient-to-b from-champagne/50 via-sky-100 to-white shadow-md transition duration-500 group-hover:scale-105">
                 <img
                   id="groom-portrait-img"
                   src="anh-chu-re.jpg"
                   alt="Chân dung Chú Rể Trần Văn Đạt"
-                  onerror="this.src='https://placehold.co/400x480/D9F1FC/1B495E?text=Chu+Re'"
-                  class="w-full h-full object-cover arch-frame"
+                  onerror="this.src='https://placehold.co/400x480/D9F1FC/1B495E?text=Chu+Re+Van+Dat'"
+                  class="w-full h-full object-cover object-top arch-frame"
                 />
               </div>
               <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-white border border-champagne/40 text-[10px] font-semibold text-burgundy shadow-sm whitespace-nowrap">
@@ -595,20 +595,20 @@
           </div>
 
           <!-- Nhà Gái -->
-          <div class="bg-cream/90 rounded-[28px] p-6 border border-champagne/35 shadow-sm relative">
-            <span class="inline-block px-3.5 py-1 rounded-full bg-sky-100 text-burgundy text-[11px] font-semibold uppercase tracking-widest mb-3">
+          <div class="bg-cream/90 rounded-[28px] p-6 border border-champagne/35 shadow-sm relative flex flex-col items-center text-center">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-sky-100 text-burgundy text-[11px] font-semibold uppercase tracking-widest mb-4">
               Nhà Gái
             </span>
 
             <!-- Khung ảnh chân dung Cô Dâu -->
-            <div onclick="openLightboxByUrl(weddingData.bridePhoto)" class="cursor-pointer group relative mb-4">
-              <div class="w-36 h-44 sm:w-40 sm:h-48 arch-frame p-1.5 bg-gradient-to-b from-champagne/50 via-sky-100 to-white shadow-md transition duration-500 group-hover:scale-105">
+            <div onclick="openPortraitLightbox(this)" class="cursor-pointer group relative mx-auto mb-5">
+              <div class="w-36 h-44 sm:w-40 sm:h-48 mx-auto arch-frame p-1.5 bg-gradient-to-b from-champagne/50 via-sky-100 to-white shadow-md transition duration-500 group-hover:scale-105">
                 <img
                   id="bride-portrait-img"
                   src="anh-co-dau.jpg"
                   alt="Chân dung Cô Dâu Nguyễn Thị Thùy Hương"
-                  onerror="this.src='https://placehold.co/400x480/D9F1FC/1B495E?text=Co+Dau'"
-                  class="w-full h-full object-cover arch-frame"
+                  onerror="this.src='https://placehold.co/400x480/D9F1FC/1B495E?text=Co+Dau+Thuy+Huong'"
+                  class="w-full h-full object-cover object-top arch-frame"
                 />
               </div>
               <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-white border border-champagne/40 text-[10px] font-semibold text-burgundy shadow-sm whitespace-nowrap">
