@@ -567,6 +567,23 @@
             <span class="inline-block px-3.5 py-1 rounded-full bg-sky-100 text-burgundy text-[11px] font-semibold uppercase tracking-widest mb-3">
               Nhà Trai
             </span>
+
+            <!-- Khung ảnh chân dung Chú Rể -->
+            <div onclick="openLightboxByUrl(weddingData.groomPhoto)" class="cursor-pointer group relative mb-4">
+              <div class="w-36 h-44 sm:w-40 sm:h-48 arch-frame p-1.5 bg-gradient-to-b from-champagne/50 via-sky-100 to-white shadow-md transition duration-500 group-hover:scale-105">
+                <img
+                  id="groom-portrait-img"
+                  src="anh-chu-re.jpg"
+                  alt="Chân dung Chú Rể Trần Văn Đạt"
+                  onerror="this.src='https://placehold.co/400x480/D9F1FC/1B495E?text=Chu+Re'"
+                  class="w-full h-full object-cover arch-frame"
+                />
+              </div>
+              <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-white border border-champagne/40 text-[10px] font-semibold text-burgundy shadow-sm whitespace-nowrap">
+                The Groom
+              </span>
+            </div>
+
             <p class="font-serif text-lg font-semibold text-charcoal">Ông: Trần Văn Dương</p>
             <p class="font-serif text-lg font-semibold text-charcoal">Bà: Trần Thị Hoa</p>
             <p id="groom-address" class="text-xs text-warmGray mt-2 leading-relaxed">
@@ -582,6 +599,23 @@
             <span class="inline-block px-3.5 py-1 rounded-full bg-sky-100 text-burgundy text-[11px] font-semibold uppercase tracking-widest mb-3">
               Nhà Gái
             </span>
+
+            <!-- Khung ảnh chân dung Cô Dâu -->
+            <div onclick="openLightboxByUrl(weddingData.bridePhoto)" class="cursor-pointer group relative mb-4">
+              <div class="w-36 h-44 sm:w-40 sm:h-48 arch-frame p-1.5 bg-gradient-to-b from-champagne/50 via-sky-100 to-white shadow-md transition duration-500 group-hover:scale-105">
+                <img
+                  id="bride-portrait-img"
+                  src="anh-co-dau.jpg"
+                  alt="Chân dung Cô Dâu Nguyễn Thị Thùy Hương"
+                  onerror="this.src='https://placehold.co/400x480/D9F1FC/1B495E?text=Co+Dau'"
+                  class="w-full h-full object-cover arch-frame"
+                />
+              </div>
+              <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-white border border-champagne/40 text-[10px] font-semibold text-burgundy shadow-sm whitespace-nowrap">
+                The Bride
+              </span>
+            </div>
+
             <p class="font-serif text-lg font-semibold text-charcoal">Ông: Nguyễn Đắc Hiên</p>
             <p class="font-serif text-lg font-semibold text-charcoal">Bà: Trần Thị Thái</p>
             <p id="bride-address" class="text-xs text-warmGray mt-2 leading-relaxed">
