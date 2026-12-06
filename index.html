@@ -348,6 +348,54 @@
     .animate-spin-slow {
       animation: spinSlow 8s linear infinite;
     }
+
+    /* Cánh hoa sen rơi liên tục */
+    @keyframes lotusFall {
+      0% {
+        transform: translateY(-8vh) translateX(0) rotate(0deg) scale(0.85);
+        opacity: 0;
+      }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.85; }
+      100% {
+        transform: translateY(108vh) translateX(38px) rotate(220deg) scale(1.05);
+        opacity: 0;
+      }
+    }
+    
+    .lotus-petal {
+      position: fixed;
+      top: -32px;
+      pointer-events: none;
+      z-index: 35;
+      animation: lotusFall linear forwards;
+    }
+    
+    /* Tia pháo hoa nổ bung */
+    @keyframes fireworkBurst {
+      0% {
+        transform: translate(0, 0) scale(0.3);
+        opacity: 1;
+      }
+      70% {
+        opacity: 0.95;
+      }
+      100% {
+        transform: translate(var(--dx), var(--dy)) scale(1.15);
+        opacity: 0;
+      }
+    }
+    
+    .firework-spark {
+      position: fixed;
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 38;
+      box-shadow: 0 0 10px currentColor;
+      animation: fireworkBurst 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
   </style>
 </head>
 <body class="sky-watercolor-bg paper-texture antialiased selection:bg-burgundy selection:text-white">
@@ -782,10 +830,14 @@
   <!-- =========================================================
        NÚT ĐIỀU KHIỂN NỔI (BẬT/TẮT NHẠC NỀN)
        ========================================================= -->
-  <div class="fixed bottom-5 right-5 z-50">
+  <div class="fixed bottom-5 right-5 z-50 flex flex-col gap-3">
     <button id="music-toggle-btn" onclick="toggleMusic()" title="Bật / Tắt nhạc nền"
             class="w-12 h-12 rounded-full bg-white/95 text-burgundy border border-champagne/50 shadow-lg flex items-center justify-center hover:scale-105 transition">
       <i id="music-icon" data-lucide="music" class="w-5 h-5"></i>
+    </button>
+    <button id="auto-scroll-btn" onclick="toggleAutoScroll()" title="Tự động cuộn / Tạm dừng"
+        class="w-12 h-12 rounded-full bg-white/95 text-burgundy border border-champagne/50 shadow-lg flex items-center justify-center hover:scale-105 transition text-xs font-bold">
+      <span id="auto-scroll-label">AUTO</span>
     </button>
   </div>
 
@@ -895,6 +947,7 @@
 
       spawnPetals(24);
       startBackgroundMusic();
+      startContinuousEffects(); // <-- Thêm dòng này để bắt đầu tự cuộn, hoa sen & pháo nổ
 
       setTimeout(() => {
         if (overlay) overlay.classList.add('hidden-overlay');
@@ -1150,6 +1203,144 @@
         const bar = document.getElementById('scroll-progress');
         if (bar) bar.style.width = `${progress}%`;
       }, { passive: true });
+    }
+
+    // ==========================================
+    // 7. TỰ ĐỘNG CUỘN CHẬM + HOA SEN + PHÁO NỔ
+    // ==========================================
+    let autoScrollTimer = null;
+    let isAutoScrolling = false;
+    let effectsStarted = false;
+    let lotusInterval = null;
+    let fireworkInterval = null;
+    
+    function startAutoScroll(speedPx = 0.85, delayMs = 20) {
+      stopAutoScroll();
+      isAutoScrolling = true;
+      updateAutoScrollButton();
+    
+      autoScrollTimer = setInterval(() => {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        if (window.scrollY >= maxScroll - 2) {
+          stopAutoScroll();
+          return;
+        }
+        window.scrollBy({ top: speedPx, behavior: 'auto' });
+      }, delayMs);
+    }
+    
+    function stopAutoScroll() {
+      if (autoScrollTimer) {
+        clearInterval(autoScrollTimer);
+        autoScrollTimer = null;
+      }
+      isAutoScrolling = false;
+      updateAutoScrollButton();
+    }
+    
+    function toggleAutoScroll() {
+      if (isAutoScrolling) {
+        stopAutoScroll();
+        showToast('Đã tạm dừng tự cuộn trang');
+      } else {
+        startAutoScroll();
+        showToast('Đang tự động cuộn chậm');
+      }
+    }
+    
+    function updateAutoScrollButton() {
+      const label = document.getElementById('auto-scroll-label');
+      const btn = document.getElementById('auto-scroll-btn');
+      if (!label || !btn) return;
+    
+      if (isAutoScrolling) {
+        label.textContent = 'II';
+        btn.classList.add('ring-2', 'ring-champagne', 'bg-burgundy', 'text-white');
+        btn.classList.remove('bg-white/95', 'text-burgundy');
+      } else {
+        label.textContent = 'AUTO';
+        btn.classList.remove('ring-2', 'ring-champagne', 'bg-burgundy', 'text-white');
+        btn.classList.add('bg-white/95', 'text-burgundy');
+      }
+    }
+    
+    // Dừng tự cuộn khi người dùng chủ động kéo tay/bánh xe chuột hoặc chạm màn hình
+    ['wheel', 'touchstart'].forEach(evt => {
+      window.addEventListener(evt, () => {
+        if (isAutoScrolling) stopAutoScroll();
+      }, { passive: true });
+    });
+    
+    // Tạo cánh hoa sen rơi liên tục
+    function createLotusPetal() {
+      const petal = document.createElement('div');
+      petal.className = 'lotus-petal';
+      const size = Math.random() * 14 + 16;
+      const left = Math.random() * 96;
+      const duration = Math.random() * 4 + 5.5;
+    
+      petal.style.left = `${left}vw`;
+      petal.style.width = `${size}px`;
+      petal.style.height = `${size * 1.15}px`;
+      petal.style.animationDuration = `${duration}s`;
+    
+      petal.innerHTML = `
+        <svg viewBox="0 0 40 48" fill="none" class="w-full h-full drop-shadow-sm">
+          <path d="M20 2 C31 12, 36 26, 20 46 C4 26, 9 12, 20 2 Z" fill="#F9B8CE" stroke="#E585A7" stroke-width="1.2"/>
+          <path d="M20 6 C25 16, 26 28, 20 44 C14 28, 15 16, 20 6 Z" fill="#FDE2EC" opacity="0.75"/>
+        </svg>
+      `;
+    
+      document.body.appendChild(petal);
+      setTimeout(() => petal.remove(), duration * 1000);
+    }
+    
+    // Tạo chùm pháo nổ tại vị trí ngẫu nhiên trên màn hình
+    function spawnFireworkBurst(centerX, centerY) {
+      const palette = ['#F59E0B', '#EC4899', '#38BDF8', '#A78BFA', '#FDE047', '#FB7185'];
+      const sparksCount = 18;
+    
+      for (let i = 0; i < sparksCount; i++) {
+        const spark = document.createElement('span');
+        spark.className = 'firework-spark';
+        const angle = (Math.PI * 2 * i) / sparksCount + (Math.random() * 0.25);
+        const distance = Math.random() * 75 + 55;
+        const dx = Math.cos(angle) * distance;
+        const dy = Math.sin(angle) * distance;
+        const color = palette[Math.floor(Math.random() * palette.length)];
+    
+        spark.style.left = `${centerX}px`;
+        spark.style.top = `${centerY}px`;
+        spark.style.color = color;
+        spark.style.backgroundColor = color;
+        spark.style.setProperty('--dx', `${dx}px`);
+        spark.style.setProperty('--dy', `${dy}px`);
+    
+        document.body.appendChild(spark);
+        setTimeout(() => spark.remove(), 1400);
+      }
+    }
+    
+    function startContinuousEffects() {
+      if (effectsStarted) return;
+      effectsStarted = true;
+    
+      // Bắt đầu tự cuộn nhẹ sau khi phong bì mở xong
+      setTimeout(() => {
+        startAutoScroll(0.85, 20);
+      }, 1500);
+    
+      // Cánh hoa sen rơi định kỳ
+      createLotusPetal();
+      lotusInterval = setInterval(createLotusPetal, 900);
+    
+      // Pháo nổ xuất hiện định kỳ ở các vùng khác nhau
+      spawnFireworkBurst(window.innerWidth * 0.25, window.innerHeight * 0.3);
+      fireworkInterval = setInterval(() => {
+        const x = Math.random() * (window.innerWidth * 0.8) + window.innerWidth * 0.1;
+        const y = Math.random() * (window.innerHeight * 0.55) + window.innerHeight * 0.12;
+        spawnFireworkBurst(x, y);
+      }, 2400);
     }
 
     // Khởi chạy toàn bộ trang
