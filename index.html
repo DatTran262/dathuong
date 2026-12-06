@@ -897,6 +897,9 @@
     function openWeddingEnvelope() {
       if (envelopeOpened) return;
       envelopeOpened = true;
+      
+      // Đưa trang về vị trí trên cùng trước khi mở thiệp
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
 
       const wrapper = document.getElementById('envelope-wrapper');
       const overlay = document.getElementById('envelope-overlay');
@@ -1429,6 +1432,11 @@
       // Thả sẵn một đợt hoa sen và duy trì rơi liên tục dày dặn hơn
       spawnLotusBurst(10);
       lotusInterval = setInterval(createLotusPetal, 420);
+    }
+
+    // Chặn trình duyệt tự khôi phục vị trí cuộn cũ khi tải lại trang
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
     }
 
     // Khởi chạy toàn bộ trang
