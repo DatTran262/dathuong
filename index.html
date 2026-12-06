@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- <html lang="vi" class="scroll-smooth"> -->
 <html lang="vi" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
@@ -1034,11 +1035,12 @@
         renderWishes();
         return;
       }
-
+    
       try {
-        const res = await fetch(weddingData.GOOGLE_SCRIPT_URL);
+        const url = `${weddingData.GOOGLE_SCRIPT_URL}?t=${Date.now()}`;
+        const res = await fetch(url, { cache: "no-store" });
         const data = await res.json();
-        if (data.status === "success" && Array.isArray(data.wishes)) {
+        if (data && data.status === "success" && Array.isArray(data.wishes)) {
           wishes = data.wishes;
         }
       } catch (err) {
@@ -1098,37 +1100,49 @@
       const attendInput = document.getElementById('guest-attend');
       const msgInput = document.getElementById('guest-message');
       const submitBtn = document.getElementById('submit-wish-btn');
-
+    
       const nameVal = nameInput.value.trim();
       const attendVal = attendInput.value;
       const msgVal = msgInput.value.trim();
-
+    
       if (!nameVal || !msgVal) return;
-
+    
       const newEntry = {
         name: nameVal,
         attend: attendVal,
         message: msgVal
       };
-
+    
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.textContent = "Đang gửi lời chúc...";
       }
-
+    
       if (isGoogleSheetConfigured()) {
         try {
+          const formBody = new URLSearchParams({
+            name: nameVal,
+            attend: attendVal,
+            message: msgVal
+          });
+    
           await fetch(weddingData.GOOGLE_SCRIPT_URL, {
             method: "POST",
             mode: "no-cors",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify(newEntry)
+            body: formBody
           });
-
+    
+          // Hiển thị ngay lời chúc vừa gửi trên trang
           wishes.unshift(newEntry);
           renderWishes();
-          setTimeout(fetchWishesFromSheet, 1200);
+    
+          // Tải lại danh sách chuẩn từ Google Sheet sau ~1.5 giây
+          setTimeout(fetchWishesFromSheet, 1500);
+    
           showToast("Đã lưu xác nhận & lời chúc của bạn!");
+          nameInput.value = '';
+          msgInput.value = '';
+          spawnLotusBurst(8);
         } catch (err) {
           console.error("Lỗi gửi lên Google Sheets:", err);
           showToast("Có lỗi kết nối, vui lòng thử lại!");
@@ -1137,12 +1151,11 @@
         wishes.unshift(newEntry);
         renderWishes();
         showToast("Cảm ơn bạn đã gửi lời chúc tới cặp đôi!");
+        nameInput.value = '';
+        msgInput.value = '';
+        spawnLotusBurst(8);
       }
-
-      nameInput.value = '';
-      msgInput.value = '';
-      spawnLotusBurst(8);
-
+    
       if (submitBtn) {
         submitBtn.disabled = false;
         submitBtn.textContent = "Gửi Lời Chúc Mừng";
@@ -1266,7 +1279,8 @@
         if (scrollCarry >= 1) {
           const movePx = Math.floor(scrollCarry);
           scrollCarry -= movePx;
-          window.scrollTo(0, window.scrollY + movePx);
+          // window.scrollTo(0, window.scrollY + movePx);
+          window.scrollTo({ top: window.scrollY + movePx, behavior: 'auto' });
         }
 
         autoScrollRafId = requestAnimationFrame(step);
