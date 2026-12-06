@@ -122,7 +122,6 @@
         0 0 0 1.5px rgba(197, 160, 89, 0.75);
     }
 
-    /* Lớp lót bên trong phong bì */
     .envelope-lining {
       position: absolute;
       inset: 6px;
@@ -132,7 +131,6 @@
       z-index: 1;
     }
 
-    /* Tấm thiệp bên trong phong bì */
     .envelope-letter {
       position: absolute;
       left: 7%;
@@ -157,7 +155,6 @@
       transform: translateY(-42%) scale(1.03);
     }
 
-    /* Các nếp gấp túi phong bì */
     .envelope-pocket {
       position: absolute;
       inset: 0;
@@ -194,7 +191,6 @@
       pointer-events: none;
     }
 
-    /* Nắp tam giác phía trên lật mở 3D */
     .envelope-top-flap {
       position: absolute;
       top: 0;
@@ -215,7 +211,6 @@
       z-index: 1;
     }
 
-    /* Con dấu sáp nổi 3D */
     .wax-seal-btn {
       position: absolute;
       top: 52%;
@@ -266,7 +261,6 @@
       border-radius: 62% 38% 46% 54% / 60% 44% 56% 40%;
     }
 
-    /* Polaroid nghiêng mềm mại */
     .polaroid-card {
       background: #FFFFFF;
       padding: 10px 10px 28px 10px;
@@ -282,7 +276,6 @@
       z-index: 20;
     }
 
-    /* Băng dính washi tape */
     .washi-tape {
       position: absolute;
       top: -11px;
@@ -297,7 +290,6 @@
       z-index: 10;
     }
 
-    /* Hiệu ứng cuộn trang */
     .reveal-item {
       opacity: 0;
       transform: translateY(28px);
@@ -308,7 +300,6 @@
       transform: translateY(0);
     }
 
-    /* Ruy băng chữ chạy vô tận */
     @keyframes marqueeScroll {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
@@ -319,7 +310,7 @@
       animation: marqueeScroll 28s linear infinite;
     }
 
-    /* Cánh hoa rơi */
+    /* Cánh hoa phụ bung khi mở thiệp */
     @keyframes petalFall {
       0% {
         transform: translateY(-10vh) translateX(0) rotate(0deg);
@@ -340,6 +331,37 @@
       animation: petalFall linear forwards;
     }
 
+    /* Cánh hoa sen lượn sóng mềm mại liên tục */
+    @keyframes lotusSwayFall {
+      0% {
+        transform: translate3d(0, -8vh, 0) rotate(var(--r0, 0deg)) scale(var(--s0, 0.85));
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.92;
+      }
+      35% {
+        transform: translate3d(var(--sway1, 32px), 30vh, 0) rotate(var(--r1, 95deg)) scale(var(--s1, 0.98));
+      }
+      68% {
+        transform: translate3d(var(--sway2, -28px), 68vh, 0) rotate(var(--r2, 210deg)) scale(var(--s2, 1.04));
+        opacity: 0.88;
+      }
+      100% {
+        transform: translate3d(var(--sway3, 24px), 108vh, 0) rotate(var(--r3, 330deg)) scale(0.95);
+        opacity: 0;
+      }
+    }
+
+    .lotus-petal {
+      position: fixed;
+      top: -38px;
+      pointer-events: none;
+      z-index: 35;
+      will-change: transform, opacity;
+      animation: lotusSwayFall ease-in-out forwards;
+    }
+
     /* Xoay đĩa nhạc */
     @keyframes spinSlow {
       from { transform: rotate(0deg); }
@@ -347,54 +369,6 @@
     }
     .animate-spin-slow {
       animation: spinSlow 8s linear infinite;
-    }
-
-    /* Cánh hoa sen rơi liên tục */
-    @keyframes lotusFall {
-      0% {
-        transform: translateY(-8vh) translateX(0) rotate(0deg) scale(0.85);
-        opacity: 0;
-      }
-      15% { opacity: 0.9; }
-      85% { opacity: 0.85; }
-      100% {
-        transform: translateY(108vh) translateX(38px) rotate(220deg) scale(1.05);
-        opacity: 0;
-      }
-    }
-    
-    .lotus-petal {
-      position: fixed;
-      top: -32px;
-      pointer-events: none;
-      z-index: 35;
-      animation: lotusFall linear forwards;
-    }
-    
-    /* Tia pháo hoa nổ bung */
-    @keyframes fireworkBurst {
-      0% {
-        transform: translate(0, 0) scale(0.3);
-        opacity: 1;
-      }
-      70% {
-        opacity: 0.95;
-      }
-      100% {
-        transform: translate(var(--dx), var(--dy)) scale(1.15);
-        opacity: 0;
-      }
-    }
-    
-    .firework-spark {
-      position: fixed;
-      width: 7px;
-      height: 7px;
-      border-radius: 9999px;
-      pointer-events: none;
-      z-index: 38;
-      box-shadow: 0 0 10px currentColor;
-      animation: fireworkBurst 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
   </style>
 </head>
@@ -419,10 +393,8 @@
     <!-- Chiếc phong bì 3D -->
     <div id="envelope-stage" class="envelope-stage" onclick="openWeddingEnvelope()" role="button" tabindex="0" aria-label="Chạm để mở thiệp cưới Văn Đạt và Thùy Hương">
       <div id="envelope-wrapper" class="envelope-wrapper">
-        <!-- Lớp lót xanh trời bên trong -->
         <div class="envelope-lining"></div>
 
-        <!-- Tấm thiệp bên trong trượt lên khi mở -->
         <div class="envelope-letter">
           <span class="text-[10px] uppercase tracking-[0.25em] text-champagneDark font-semibold">Trân Trọng Kính Mời</span>
           <p id="env-couple-names" class="font-script text-3xl sm:text-4xl text-burgundy my-1">Văn Đạt &amp; Thùy Hương</p>
@@ -430,11 +402,9 @@
           <p id="env-date-text" class="font-serif italic text-sm text-charcoal">Chủ Nhật, 27 Tháng 12, 2026</p>
         </div>
 
-        <!-- Túi gấp phong bì -->
         <div class="envelope-pocket"></div>
         <div class="envelope-bottom-flap"></div>
 
-        <!-- Hoa văn cành lá vàng góc phong bì -->
         <svg class="absolute bottom-3 left-4 w-16 h-16 text-champagneDark/45 z-10 pointer-events-none" viewBox="0 0 100 100" fill="none">
           <path d="M12 88 C30 62, 52 44, 82 28" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
           <ellipse cx="34" cy="64" rx="9" ry="4" transform="rotate(-35 34 64)" fill="currentColor" opacity="0.5"/>
@@ -443,10 +413,8 @@
           <ellipse cx="64" cy="54" rx="8" ry="3.5" transform="rotate(20 64 54)" fill="currentColor" opacity="0.4"/>
         </svg>
 
-        <!-- Nắp tam giác gập 3D -->
         <div class="envelope-top-flap"></div>
 
-        <!-- Con dấu sáp nổi 3D ở giữa -->
         <div class="wax-seal-btn pulse-ring">
           <div class="w-[62px] h-[62px] rounded-full border border-champagne/70 flex items-center justify-center">
             <span id="env-monogram" class="font-serif text-xl font-bold tracking-wider text-amber-100">Đ&amp;H</span>
@@ -468,15 +436,12 @@
        ========================================================= -->
   <main id="main-invitation" class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 relative">
 
-    <!-- Khung giấy mỹ thuật tổng thể -->
     <div class="bg-white/85 backdrop-blur-md rounded-[36px] shadow-[0_24px_70px_rgba(27,73,94,0.14)] border border-champagne/35 overflow-hidden relative">
 
-      <!-- Viền chỉ vàng ép kim bên trong -->
       <div class="pointer-events-none absolute inset-3 sm:inset-4 rounded-[28px] border border-champagne/30 z-10"></div>
 
-      <!-- 1. HERO SECTION: ẢNH BÌA VÒM KÉP & TÊN CÔ DÂU CHÚ RỂ -->
+      <!-- 1. HERO SECTION -->
       <section class="relative pt-12 pb-10 px-6 sm:px-12 text-center overflow-hidden">
-        <!-- Mảng màu nước loang nhẹ phía sau -->
         <div class="absolute -top-20 -left-20 w-72 h-72 rounded-full bg-sky-200/50 blur-3xl pointer-events-none"></div>
         <div class="absolute top-16 -right-16 w-64 h-64 rounded-full bg-cyan-100/60 blur-3xl pointer-events-none"></div>
 
@@ -492,9 +457,7 @@
           “Trăm năm tình viên mãn, bạc đầu nghĩa phu thê”
         </p>
 
-        <!-- Cụm ảnh nghệ thuật Scrapbook: Khung vòm chính + Ảnh giọt nước phụ -->
         <div class="reveal-item relative max-w-md mx-auto my-4">
-          <!-- Khung vòm chính -->
           <div class="arch-frame p-2.5 bg-gradient-to-b from-champagne/40 via-sky-100/60 to-white shadow-xl mx-auto w-72 sm:w-80">
             <div class="arch-frame overflow-hidden aspect-[3/4] relative bg-sky-50">
               <img
@@ -507,7 +470,6 @@
             </div>
           </div>
 
-          <!-- Ảnh phụ cắt hình giọt nước chồng lớp -->
           <div class="hidden sm:block absolute -bottom-5 -right-2 w-32 h-32 p-1.5 bg-white/95 organic-blob shadow-lg border border-champagne/40">
             <img
               src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=500&q=80"
@@ -517,7 +479,6 @@
             />
           </div>
 
-          <!-- Huy hiệu ngày cưới tròn góc trái -->
           <div class="absolute -bottom-4 left-2 sm:left-4 w-24 h-24 rounded-full bg-white/95 backdrop-blur-sm border border-champagne/50 shadow-lg flex flex-col items-center justify-center p-2">
             <span class="text-[9px] uppercase tracking-widest text-warmGray">Tháng 12</span>
             <span id="badge-day" class="font-serif text-2xl font-bold text-burgundy leading-none my-0.5">27</span>
@@ -609,7 +570,6 @@
               Nhà Trai
             </span>
 
-            <!-- Khung ảnh chân dung Chú Rể -->
             <div onclick="openPortraitLightbox(this)" class="cursor-pointer group relative mx-auto mb-5">
               <div class="w-36 h-44 sm:w-40 sm:h-48 mx-auto arch-frame p-1.5 bg-gradient-to-b from-champagne/50 via-sky-100 to-white shadow-md transition duration-500 group-hover:scale-105">
                 <img
@@ -641,7 +601,6 @@
               Nhà Gái
             </span>
 
-            <!-- Khung ảnh chân dung Cô Dâu -->
             <div onclick="openPortraitLightbox(this)" class="cursor-pointer group relative mx-auto mb-5">
               <div class="w-36 h-44 sm:w-40 sm:h-48 mx-auto arch-frame p-1.5 bg-gradient-to-b from-champagne/50 via-sky-100 to-white shadow-md transition duration-500 group-hover:scale-105">
                 <img
@@ -679,7 +638,6 @@
         </div>
 
         <div class="reveal-item grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
-          <!-- Tiệc Cưới Nhà Gái -->
           <div class="bg-white rounded-[28px] p-6 border border-champagne/35 shadow-md flex flex-col justify-between text-center">
             <div>
               <div class="w-12 h-12 rounded-2xl bg-sky-100 text-burgundy flex items-center justify-center mx-auto mb-3">
@@ -698,7 +656,6 @@
             </a>
           </div>
 
-          <!-- Tiệc Cưới Nhà Trai -->
           <div class="bg-white rounded-[28px] p-6 border border-champagne/35 shadow-md flex flex-col justify-between text-center">
             <div>
               <div class="w-12 h-12 rounded-2xl bg-sky-100 text-burgundy flex items-center justify-center mx-auto mb-3">
@@ -730,7 +687,6 @@
         </div>
 
         <div class="reveal-item grid grid-cols-2 sm:grid-cols-3 gap-5 sm:gap-7 max-w-3xl mx-auto items-center">
-          <!-- Ảnh 1 -->
           <div onclick="openLightbox(0)" class="polaroid-card relative cursor-pointer -rotate-2">
             <div class="washi-tape"></div>
             <div class="aspect-[3/4] rounded-lg overflow-hidden bg-sky-50">
@@ -739,7 +695,6 @@
             <p class="font-script text-xl text-center text-burgundy mt-2">Ngày chung đôi</p>
           </div>
 
-          <!-- Ảnh 2 -->
           <div onclick="openLightbox(1)" class="polaroid-card relative cursor-pointer rotate-2 sm:translate-y-4">
             <div class="washi-tape" style="transform: translateX(-50%) rotate(4deg);"></div>
             <div class="aspect-[3/4] rounded-lg overflow-hidden bg-sky-50">
@@ -748,7 +703,6 @@
             <p class="font-script text-xl text-center text-burgundy mt-2">Nắm tay đi khắp thế gian</p>
           </div>
 
-          <!-- Ảnh 3 -->
           <div onclick="openLightbox(2)" class="polaroid-card relative cursor-pointer -rotate-1 col-span-2 sm:col-span-1 max-w-[240px] sm:max-w-none mx-auto w-full">
             <div class="washi-tape"></div>
             <div class="aspect-[3/4] rounded-lg overflow-hidden bg-sky-50">
@@ -793,8 +747,8 @@
                         class="w-full px-4 py-2.5 rounded-2xl bg-sky-50/70 border border-sky-200 text-sm focus:outline-none focus:border-burgundy"></textarea>
             </div>
 
-            <button type="submit"
-                    class="w-full py-3 rounded-full bg-burgundy hover:bg-charcoal text-white text-xs font-semibold uppercase tracking-widest shadow-md transition">
+            <button id="submit-wish-btn" type="submit"
+                    class="w-full py-3 rounded-full bg-burgundy hover:bg-charcoal disabled:opacity-60 disabled:cursor-not-allowed text-white text-xs font-semibold uppercase tracking-widest shadow-md transition">
               Gửi Lời Chúc Mừng
             </button>
           </form>
@@ -803,7 +757,7 @@
           <div class="bg-white/90 rounded-[28px] p-6 border border-champagne/35 shadow-sm flex flex-col">
             <div class="flex items-center justify-between mb-3 pb-2 border-b border-sky-100">
               <span class="text-xs font-semibold uppercase tracking-wider text-burgundy">Sổ Lưu Bút Trực Tuyến</span>
-              <span id="wish-count" class="text-xs px-2.5 py-0.5 rounded-full bg-sky-100 text-burgundy font-semibold">3 lời chúc</span>
+              <span id="wish-count" class="text-xs px-2.5 py-0.5 rounded-full bg-sky-100 text-burgundy font-semibold">Đang tải...</span>
             </div>
             <div id="wishes-list" class="space-y-3 max-h-72 overflow-y-auto pr-1"></div>
           </div>
@@ -828,7 +782,7 @@
   </main>
 
   <!-- =========================================================
-       NÚT ĐIỀU KHIỂN NỔI (BẬT/TẮT NHẠC NỀN)
+       NÚT ĐIỀU KHIỂN NỔI (NHẠC & TỰ ĐỘNG CUỘN)
        ========================================================= -->
   <div class="fixed bottom-5 right-5 z-50 flex flex-col gap-3">
     <button id="music-toggle-btn" onclick="toggleMusic()" title="Bật / Tắt nhạc nền"
@@ -836,7 +790,7 @@
       <i id="music-icon" data-lucide="music" class="w-5 h-5"></i>
     </button>
     <button id="auto-scroll-btn" onclick="toggleAutoScroll()" title="Tự động cuộn / Tạm dừng"
-        class="w-12 h-12 rounded-full bg-white/95 text-burgundy border border-champagne/50 shadow-lg flex items-center justify-center hover:scale-105 transition text-xs font-bold">
+            class="w-12 h-12 rounded-full bg-white/95 text-burgundy border border-champagne/50 shadow-lg flex items-center justify-center hover:scale-105 transition text-xs font-bold">
       <span id="auto-scroll-label">AUTO</span>
     </button>
   </div>
@@ -898,7 +852,7 @@
 
   <script>
     // ==========================================
-    // 1. DỮ LIỆU THIỆP CƯỚI MẶC ĐỊNH
+    // 1. DỮ LIỆU THIỆP CƯỚI & CẤU HÌNH GOOGLE SHEETS
     // ==========================================
     const weddingData = {
       groom: "Văn Đạt",
@@ -906,6 +860,8 @@
       timeDisplay: "11:00 • Chủ Nhật, 27/12/2026",
       dateISO: "2026-12-27T11:00:00+07:00",
       audioUrl: "nhac-cuoi.mp3",
+      // Dán URL Web App từ Google Apps Script của bạn vào đây:
+      GOOGLE_SCRIPT_URL: "DÁN_URL_WEB_APP_CỦA_BẠN_VÀO_ĐÂY",
       photos: [
         "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=85",
         "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=85",
@@ -913,7 +869,8 @@
       ]
     };
 
-    const wishes = [
+    // Lời chúc mẫu dự phòng khi chưa gắn URL Google Sheets
+    let wishes = [
       {
         name: "Minh Anh & Hoàng Nam",
         attend: "Chắc chắn tham dự",
@@ -945,9 +902,9 @@
 
       if (wrapper) wrapper.classList.add('is-open');
 
-      spawnPetals(24);
+      spawnPetals(20);
       startBackgroundMusic();
-      startContinuousEffects(); // <-- Thêm dòng này để bắt đầu tự cuộn, hoa sen & pháo nổ
+      startContinuousEffects();
 
       setTimeout(() => {
         if (overlay) overlay.classList.add('hidden-overlay');
@@ -1063,8 +1020,34 @@
     setInterval(updateCountdown, 1000);
 
     // ==========================================
-    // 5. HIỂN THỊ DỮ LIỆU & SỔ LƯU BÚT
+    // 5. KẾT NỐI GOOGLE SHEETS: TẢI & GỬI LỜI CHÚC
     // ==========================================
+    function isGoogleSheetConfigured() {
+      return (
+        weddingData.GOOGLE_SCRIPT_URL &&
+        weddingData.GOOGLE_SCRIPT_URL.startsWith("https://script.google.com/")
+      );
+    }
+
+    async function fetchWishesFromSheet() {
+      if (!isGoogleSheetConfigured()) {
+        renderWishes();
+        return;
+      }
+
+      try {
+        const res = await fetch(weddingData.GOOGLE_SCRIPT_URL);
+        const data = await res.json();
+        if (data.status === "success" && Array.isArray(data.wishes)) {
+          wishes = data.wishes;
+        }
+      } catch (err) {
+        console.error("Không thể tải lời chúc từ Google Sheets:", err);
+      } finally {
+        renderWishes();
+      }
+    }
+
     function renderCardData() {
       const pairText = `${weddingData.groom} & ${weddingData.bride}`;
       const initials = `${weddingData.groom.trim().split(' ').pop()[0] || 'Đ'}&${weddingData.bride.trim().split(' ').pop()[0] || 'H'}`;
@@ -1088,6 +1071,16 @@
       if (!listEl) return;
 
       if (countEl) countEl.textContent = `${wishes.length} lời chúc`;
+
+      if (wishes.length === 0) {
+        listEl.innerHTML = `
+          <p class="text-xs text-warmGray text-center py-8 italic">
+            Chưa có lời chúc nào. Hãy là người đầu tiên gửi lời chúc tới cô dâu &amp; chú rể nhé!
+          </p>
+        `;
+        return;
+      }
+
       listEl.innerHTML = wishes.map(item => `
         <div class="p-3.5 rounded-2xl bg-sky-50/75 border border-sky-100">
           <div class="flex items-center justify-between gap-2 mb-1">
@@ -1099,29 +1092,65 @@
       `).join('');
     }
 
-    function handleWishSubmit(e) {
+    async function handleWishSubmit(e) {
       e.preventDefault();
       const nameInput = document.getElementById('guest-name');
       const attendInput = document.getElementById('guest-attend');
       const msgInput = document.getElementById('guest-message');
+      const submitBtn = document.getElementById('submit-wish-btn');
 
-      if (!nameInput.value.trim() || !msgInput.value.trim()) return;
+      const nameVal = nameInput.value.trim();
+      const attendVal = attendInput.value;
+      const msgVal = msgInput.value.trim();
 
-      wishes.unshift({
-        name: nameInput.value.trim(),
-        attend: attendInput.value,
-        message: msgInput.value.trim()
-      });
+      if (!nameVal || !msgVal) return;
 
-      renderWishes();
+      const newEntry = {
+        name: nameVal,
+        attend: attendVal,
+        message: msgVal
+      };
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Đang gửi lời chúc...";
+      }
+
+      if (isGoogleSheetConfigured()) {
+        try {
+          await fetch(weddingData.GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(newEntry)
+          });
+
+          wishes.unshift(newEntry);
+          renderWishes();
+          setTimeout(fetchWishesFromSheet, 1200);
+          showToast("Đã lưu xác nhận & lời chúc của bạn!");
+        } catch (err) {
+          console.error("Lỗi gửi lên Google Sheets:", err);
+          showToast("Có lỗi kết nối, vui lòng thử lại!");
+        }
+      } else {
+        wishes.unshift(newEntry);
+        renderWishes();
+        showToast("Cảm ơn bạn đã gửi lời chúc tới cặp đôi!");
+      }
+
       nameInput.value = '';
       msgInput.value = '';
-      spawnPetals(10);
-      showToast('Cảm ơn bạn đã gửi lời chúc tới cặp đôi!');
+      spawnLotusBurst(8);
+
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Gửi Lời Chúc Mừng";
+      }
     }
 
     function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, m => ({
+      return String(str).replace(/[&<>"']/g, m => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[m]));
     }
@@ -1206,38 +1235,56 @@
     }
 
     // ==========================================
-    // 7. TỰ ĐỘNG CUỘN CHẬM + HOA SEN + PHÁO NỔ
+    // 7. TỰ ĐỘNG CUỘN MƯỢT (IPHONE & DESKTOP) + HOA SEN RƠI ĐIÊU LUYỆN
     // ==========================================
-    let autoScrollTimer = null;
+    let autoScrollRafId = null;
     let isAutoScrolling = false;
+    let scrollCarry = 0;
     let effectsStarted = false;
     let lotusInterval = null;
-    let fireworkInterval = null;
-    
-    function startAutoScroll(speedPx = 0.85, delayMs = 20) {
+
+    function startAutoScroll(pixelsPerFrame = 0.75) {
       stopAutoScroll();
       isAutoScrolling = true;
+      scrollCarry = 0;
       updateAutoScrollButton();
-    
-      autoScrollTimer = setInterval(() => {
-        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+
+      function step() {
+        if (!isAutoScrolling) return;
+
+        const maxScroll = Math.max(
+          0,
+          document.documentElement.scrollHeight - window.innerHeight
+        );
+
         if (window.scrollY >= maxScroll - 2) {
           stopAutoScroll();
           return;
         }
-        window.scrollBy({ top: speedPx, behavior: 'auto' });
-      }, delayMs);
+
+        scrollCarry += pixelsPerFrame;
+        if (scrollCarry >= 1) {
+          const movePx = Math.floor(scrollCarry);
+          scrollCarry -= movePx;
+          window.scrollTo(0, window.scrollY + movePx);
+        }
+
+        autoScrollRafId = requestAnimationFrame(step);
+      }
+
+      autoScrollRafId = requestAnimationFrame(step);
     }
-    
+
     function stopAutoScroll() {
-      if (autoScrollTimer) {
-        clearInterval(autoScrollTimer);
-        autoScrollTimer = null;
+      if (autoScrollRafId !== null) {
+        cancelAnimationFrame(autoScrollRafId);
+        autoScrollRafId = null;
       }
       isAutoScrolling = false;
+      scrollCarry = 0;
       updateAutoScrollButton();
     }
-    
+
     function toggleAutoScroll() {
       if (isAutoScrolling) {
         stopAutoScroll();
@@ -1247,12 +1294,12 @@
         showToast('Đang tự động cuộn chậm');
       }
     }
-    
+
     function updateAutoScrollButton() {
       const label = document.getElementById('auto-scroll-label');
       const btn = document.getElementById('auto-scroll-btn');
       if (!label || !btn) return;
-    
+
       if (isAutoScrolling) {
         label.textContent = 'II';
         btn.classList.add('ring-2', 'ring-champagne', 'bg-burgundy', 'text-white');
@@ -1263,84 +1310,111 @@
         btn.classList.add('bg-white/95', 'text-burgundy');
       }
     }
-    
-    // Dừng tự cuộn khi người dùng chủ động kéo tay/bánh xe chuột hoặc chạm màn hình
-    ['wheel', 'touchstart'].forEach(evt => {
+
+    // Chỉ dừng tự cuộn khi người dùng thực sự vuốt hoặc lăn chuột (không ngắt khi chạm nhẹ trên iPhone)
+    ['wheel', 'touchmove'].forEach(evt => {
       window.addEventListener(evt, () => {
         if (isAutoScrolling) stopAutoScroll();
       }, { passive: true });
     });
-    
-    // Tạo cánh hoa sen rơi liên tục
+
+    // Mẫu SVG cánh hoa sen đa dạng sắc độ & đường gân mềm mại
+    const lotusSvgVariants = [
+      // Cánh sen hồng phấn đậm đầu cánh
+      `<svg viewBox="0 0 44 54" fill="none" class="w-full h-full drop-shadow-sm">
+        <defs>
+          <linearGradient id="lotusG1" x1="22" y1="2" x2="22" y2="52" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F472B6"/>
+            <stop offset="48%" stop-color="#FBCFE8"/>
+            <stop offset="100%" stop-color="#FFF1F7"/>
+          </linearGradient>
+        </defs>
+        <path d="M22 2 C34 14, 40 30, 22 52 C4 30, 10 14, 22 2 Z" fill="url(#lotusG1)" stroke="#F48FB1" stroke-width="0.9"/>
+        <path d="M22 6 C26 18, 27 32, 22 49 C17 32, 18 18, 22 6 Z" fill="#FFFFFF" opacity="0.45"/>
+      </svg>`,
+      // Cánh sen trắng tinh khôi phớt hồng
+      `<svg viewBox="0 0 44 54" fill="none" class="w-full h-full drop-shadow-sm">
+        <defs>
+          <linearGradient id="lotusG2" x1="22" y1="2" x2="22" y2="52" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F9A8D4"/>
+            <stop offset="35%" stop-color="#FCE7F3"/>
+            <stop offset="100%" stop-color="#FFFFFF"/>
+          </linearGradient>
+        </defs>
+        <path d="M22 3 C36 16, 38 34, 22 51 C6 34, 8 16, 22 3 Z" fill="url(#lotusG2)" stroke="#F9A8D4" stroke-width="0.8"/>
+        <path d="M22 8 L22 48" stroke="#F472B6" stroke-width="0.6" opacity="0.35"/>
+      </svg>`,
+      // Cánh sen nhỏ nghiêng tự nhiên
+      `<svg viewBox="0 0 40 50" fill="none" class="w-full h-full drop-shadow-sm">
+        <path d="M20 2 C31 12, 35 28, 20 48 C5 28, 9 12, 20 2 Z" fill="#FBCFE8" stroke="#EC4899" stroke-width="0.7" stroke-opacity="0.45"/>
+        <path d="M20 6 C24 17, 25 30, 20 45 C15 30, 16 17, 20 6 Z" fill="#FFF5F9" opacity="0.7"/>
+      </svg>`
+    ];
+
     function createLotusPetal() {
       const petal = document.createElement('div');
       petal.className = 'lotus-petal';
-      const size = Math.random() * 14 + 16;
+
+      const size = Math.random() * 14 + 15; // 15px - 29px
       const left = Math.random() * 96;
-      const duration = Math.random() * 4 + 5.5;
-    
+      const duration = Math.random() * 4.5 + 6.5; // 6.5s - 11s rơi bay bổng
+
+      // Quỹ đạo lượn chữ S tự nhiên cho từng cánh
+      const dir = Math.random() > 0.5 ? 1 : -1;
+      const sway1 = dir * (Math.random() * 35 + 22);
+      const sway2 = -dir * (Math.random() * 32 + 18);
+      const sway3 = dir * (Math.random() * 28 + 14);
+
+      const r0 = Math.floor(Math.random() * 60 - 30);
+      const r1 = r0 + dir * (Math.random() * 70 + 50);
+      const r2 = r1 - dir * (Math.random() * 60 + 40);
+      const r3 = r2 + dir * (Math.random() * 90 + 60);
+
+      const s0 = (Math.random() * 0.2 + 0.8).toFixed(2);
+      const s1 = (Math.random() * 0.2 + 0.92).toFixed(2);
+      const s2 = (Math.random() * 0.18 + 0.96).toFixed(2);
+
       petal.style.left = `${left}vw`;
       petal.style.width = `${size}px`;
-      petal.style.height = `${size * 1.15}px`;
+      petal.style.height = `${size * 1.2}px`;
       petal.style.animationDuration = `${duration}s`;
-    
-      petal.innerHTML = `
-        <svg viewBox="0 0 40 48" fill="none" class="w-full h-full drop-shadow-sm">
-          <path d="M20 2 C31 12, 36 26, 20 46 C4 26, 9 12, 20 2 Z" fill="#F9B8CE" stroke="#E585A7" stroke-width="1.2"/>
-          <path d="M20 6 C25 16, 26 28, 20 44 C14 28, 15 16, 20 6 Z" fill="#FDE2EC" opacity="0.75"/>
-        </svg>
-      `;
-    
+
+      petal.style.setProperty('--sway1', `${sway1}px`);
+      petal.style.setProperty('--sway2', `${sway2}px`);
+      petal.style.setProperty('--sway3', `${sway3}px`);
+      petal.style.setProperty('--r0', `${r0}deg`);
+      petal.style.setProperty('--r1', `${r1}deg`);
+      petal.style.setProperty('--r2', `${r2}deg`);
+      petal.style.setProperty('--r3', `${r3}deg`);
+      petal.style.setProperty('--s0', s0);
+      petal.style.setProperty('--s1', s1);
+      petal.style.setProperty('--s2', s2);
+
+      const variant = lotusSvgVariants[Math.floor(Math.random() * lotusSvgVariants.length)];
+      petal.innerHTML = variant;
+
       document.body.appendChild(petal);
-      setTimeout(() => petal.remove(), duration * 1000);
+      setTimeout(() => petal.remove(), duration * 1000 + 200);
     }
-    
-    // Tạo chùm pháo nổ tại vị trí ngẫu nhiên trên màn hình
-    function spawnFireworkBurst(centerX, centerY) {
-      const palette = ['#F59E0B', '#EC4899', '#38BDF8', '#A78BFA', '#FDE047', '#FB7185'];
-      const sparksCount = 18;
-    
-      for (let i = 0; i < sparksCount; i++) {
-        const spark = document.createElement('span');
-        spark.className = 'firework-spark';
-        const angle = (Math.PI * 2 * i) / sparksCount + (Math.random() * 0.25);
-        const distance = Math.random() * 75 + 55;
-        const dx = Math.cos(angle) * distance;
-        const dy = Math.sin(angle) * distance;
-        const color = palette[Math.floor(Math.random() * palette.length)];
-    
-        spark.style.left = `${centerX}px`;
-        spark.style.top = `${centerY}px`;
-        spark.style.color = color;
-        spark.style.backgroundColor = color;
-        spark.style.setProperty('--dx', `${dx}px`);
-        spark.style.setProperty('--dy', `${dy}px`);
-    
-        document.body.appendChild(spark);
-        setTimeout(() => spark.remove(), 1400);
+
+    function spawnLotusBurst(count = 10) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(createLotusPetal, i * 140);
       }
     }
-    
+
     function startContinuousEffects() {
       if (effectsStarted) return;
       effectsStarted = true;
-    
+
       // Bắt đầu tự cuộn nhẹ sau khi phong bì mở xong
       setTimeout(() => {
-        startAutoScroll(0.85, 20);
-      }, 1500);
-    
-      // Cánh hoa sen rơi định kỳ
-      createLotusPetal();
-      lotusInterval = setInterval(createLotusPetal, 900);
-    
-      // Pháo nổ xuất hiện định kỳ ở các vùng khác nhau
-      spawnFireworkBurst(window.innerWidth * 0.25, window.innerHeight * 0.3);
-      fireworkInterval = setInterval(() => {
-        const x = Math.random() * (window.innerWidth * 0.8) + window.innerWidth * 0.1;
-        const y = Math.random() * (window.innerHeight * 0.55) + window.innerHeight * 0.12;
-        spawnFireworkBurst(x, y);
-      }, 2400);
+        startAutoScroll(0.75);
+      }, 1450);
+
+      // Thả sẵn một đợt hoa sen và duy trì rơi liên tục dày dặn hơn
+      spawnLotusBurst(10);
+      lotusInterval = setInterval(createLotusPetal, 420);
     }
 
     // Khởi chạy toàn bộ trang
@@ -1349,7 +1423,7 @@
         if (typeof lucide !== 'undefined') lucide.createIcons();
         renderCardData();
         updateCountdown();
-        renderWishes();
+        fetchWishesFromSheet();
         initScrollReveal();
       } catch (err) {
         console.error('Lỗi khởi tạo:', err);
