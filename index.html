@@ -36,11 +36,15 @@
   </script>
 
   <style>
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
     body {
       background-color: #E3F5FD;
       color: #1B495E;
       font-family: 'Montserrat', sans-serif;
-      overflow-x: hidden;
     }
 
     /* Nền màu nước Xanh Trời Pastel loang mây nhẹ */
@@ -69,7 +73,6 @@
       width: 0%;
       background: linear-gradient(90deg, #C5A059, #2B7A9B, #C5A059);
       z-index: 90;
-      transition: width 0.1s ease-out;
     }
 
     /* ==========================================
@@ -133,8 +136,8 @@
 
     .envelope-letter {
       position: absolute;
-      left: 7%;
-      right: 7%;
+      left: 6%;
+      right: 6%;
       bottom: 8%;
       height: 84%;
       background: #FFFFFF;
@@ -146,7 +149,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 1rem;
+      padding: 0.75rem;
       text-align: center;
       transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
     }
@@ -292,8 +295,8 @@
 
     .reveal-item {
       opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(24px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .reveal-item.is-visible {
       opacity: 1;
@@ -301,25 +304,26 @@
     }
 
     @keyframes marqueeScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
     }
     .marquee-track {
       display: flex;
       width: max-content;
+      will-change: transform;
       animation: marqueeScroll 28s linear infinite;
     }
 
     /* Cánh hoa phụ bung khi mở thiệp */
     @keyframes petalFall {
       0% {
-        transform: translateY(-10vh) translateX(0) rotate(0deg);
+        transform: translate3d(0, -10vh, 0) rotate(0deg);
         opacity: 0;
       }
       12% { opacity: 0.85; }
       90% { opacity: 0.8; }
       100% {
-        transform: translateY(108vh) translateX(45px) rotate(360deg);
+        transform: translate3d(45px, 108vh, 0) rotate(360deg);
         opacity: 0;
       }
     }
@@ -328,6 +332,7 @@
       top: -20px;
       pointer-events: none;
       z-index: 40;
+      will-change: transform, opacity;
       animation: petalFall linear forwards;
     }
 
@@ -338,14 +343,14 @@
         opacity: 0;
       }
       12% {
-        opacity: 0.92;
+        opacity: 0.9;
       }
       35% {
         transform: translate3d(var(--sway1, 32px), 30vh, 0) rotate(var(--r1, 95deg)) scale(var(--s1, 0.98));
       }
       68% {
         transform: translate3d(var(--sway2, -28px), 68vh, 0) rotate(var(--r2, 210deg)) scale(var(--s2, 1.04));
-        opacity: 0.88;
+        opacity: 0.85;
       }
       100% {
         transform: translate3d(var(--sway3, 24px), 108vh, 0) rotate(var(--r3, 330deg)) scale(0.95);
@@ -381,11 +386,11 @@
        MÀN MỞ ĐẦU: PHONG BÌ THIỆP CƯỚI 3D TƯƠNG TÁC
        ========================================================= -->
   <div id="envelope-overlay" class="sky-watercolor-bg paper-texture">
-    <div class="text-center mb-6 px-4">
+    <div class="text-center mb-6 px-4 w-full">
       <p class="text-[11px] sm:text-xs uppercase tracking-[0.32em] text-burgundy font-semibold mb-1.5">
         Save The Date • 27.12.2026
       </p>
-      <h1 class="font-script text-4xl sm:text-5xl text-charcoal drop-shadow-sm">
+      <h1 class="font-script text-4xl sm:text-5xl text-charcoal drop-shadow-sm text-center">
         Thiệp Mời Thành Hôn
       </h1>
     </div>
@@ -396,10 +401,10 @@
         <div class="envelope-lining"></div>
 
         <div class="envelope-letter">
-          <span class="text-[10px] uppercase tracking-[0.25em] text-champagneDark font-semibold">Trân Trọng Kính Mời</span>
-          <p id="env-couple-names" class="font-script text-3xl sm:text-4xl text-burgundy my-1">Văn Đạt &amp; Thùy Hương</p>
-          <div class="w-12 h-[1px] bg-champagne my-1.5"></div>
-          <p id="env-date-text" class="font-serif italic text-sm text-charcoal">Chủ Nhật, 27 Tháng 12, 2026</p>
+          <span class="text-[10px] uppercase tracking-[0.22em] text-champagneDark font-semibold">Trân Trọng Kính Mời</span>
+          <p id="env-couple-names" class="font-script text-[26px] sm:text-4xl text-burgundy my-1 text-center w-full leading-tight">Văn Đạt &amp; Thùy Hương</p>
+          <div class="w-12 h-[1px] bg-champagne my-1.5 mx-auto"></div>
+          <p id="env-date-text" class="font-serif italic text-xs sm:text-sm text-charcoal text-center">Chủ Nhật, 27 Tháng 12, 2026</p>
         </div>
 
         <div class="envelope-pocket"></div>
@@ -436,12 +441,12 @@
        ========================================================= -->
   <main id="main-invitation" class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 relative">
 
-    <div class="bg-white/85 backdrop-blur-md rounded-[36px] shadow-[0_24px_70px_rgba(27,73,94,0.14)] border border-champagne/35 overflow-hidden relative">
+    <div class="bg-white/90 rounded-[36px] shadow-[0_24px_70px_rgba(27,73,94,0.14)] border border-champagne/35 overflow-hidden relative">
 
       <div class="pointer-events-none absolute inset-3 sm:inset-4 rounded-[28px] border border-champagne/30 z-10"></div>
 
       <!-- 1. HERO SECTION: ẢNH BÌA VÒM KÉP & TÊN CÔ DÂU CHÚ RỂ -->
-      <section class="relative pt-12 pb-10 px-6 sm:px-12 text-center overflow-hidden">
+      <section class="relative pt-12 pb-10 px-5 sm:px-12 text-center overflow-hidden">
         <div class="absolute -top-20 -left-20 w-72 h-72 rounded-full bg-sky-200/50 blur-3xl pointer-events-none"></div>
         <div class="absolute top-16 -right-16 w-64 h-64 rounded-full bg-cyan-100/60 blur-3xl pointer-events-none"></div>
 
@@ -449,8 +454,8 @@
           We Are Getting Married
         </p>
 
-        <h2 id="hero-names" class="reveal-item font-script text-5xl sm:text-7xl text-charcoal leading-tight mb-2">
-          Văn Đạt <span class="text-champagneDark text-4xl sm:text-6xl">&amp;</span> Thùy Hương
+        <h2 id="hero-names" class="reveal-item font-script text-[38px] sm:text-7xl text-charcoal leading-snug mb-2 text-center mx-auto px-1">
+          Văn Đạt <span class="text-champagneDark text-3xl sm:text-6xl">&amp;</span> Thùy Hương
         </h2>
 
         <p id="hero-subtitle" class="reveal-item font-serif italic text-base sm:text-lg text-warmGray max-w-md mx-auto mb-8">
@@ -480,7 +485,7 @@
             />
           </div>
 
-          <div class="absolute -bottom-4 left-2 sm:left-4 w-24 h-24 rounded-full bg-white/95 backdrop-blur-sm border border-champagne/50 shadow-lg flex flex-col items-center justify-center p-2">
+          <div class="absolute -bottom-4 left-2 sm:left-4 w-24 h-24 rounded-full bg-white/95 border border-champagne/50 shadow-lg flex flex-col items-center justify-center p-2">
             <span class="text-[9px] uppercase tracking-widest text-warmGray">Tháng 12</span>
             <span id="badge-day" class="font-serif text-2xl font-bold text-burgundy leading-none my-0.5">27</span>
             <span id="badge-year" class="text-[10px] font-medium text-champagneDark">2026</span>
@@ -926,7 +931,7 @@
         "anh-cuoi-6.jpg",
         "anh-cuoi-7.jpg",
         "anh-cuoi-4.jpg",
-        "1796389900709_2079727anh-cuoi-2.jpg"
+        "anh-cuoi-2.jpg"
       ]
     };
 
@@ -966,7 +971,7 @@
 
       if (wrapper) wrapper.classList.add('is-open');
 
-      spawnPetals(20);
+      spawnPetals(16);
       startBackgroundMusic();
       startContinuousEffects();
 
@@ -1125,7 +1130,7 @@
 
       if (envNames) envNames.textContent = pairText;
       if (envMono) envMono.textContent = initials.toUpperCase();
-      if (heroNames) heroNames.innerHTML = `${weddingData.groom} <span class="text-champagneDark text-4xl sm:text-6xl">&amp;</span> ${weddingData.bride}`;
+      if (heroNames) heroNames.innerHTML = `${weddingData.groom} <span class="text-champagneDark text-3xl sm:text-6xl">&amp;</span> ${weddingData.bride}`;
       if (footerNames) footerNames.textContent = pairText;
       if (timeDisplay) timeDisplay.textContent = weddingData.timeDisplay;
     }
@@ -1203,7 +1208,7 @@
           showToast("Đã lưu xác nhận & lời chúc của bạn!");
           nameInput.value = '';
           msgInput.value = '';
-          spawnLotusBurst(8);
+          spawnLotusBurst(6);
         } catch (err) {
           console.error("Lỗi gửi lên Google Sheets:", err);
           showToast("Có lỗi kết nối, vui lòng thử lại!");
@@ -1214,7 +1219,7 @@
         showToast("Cảm ơn bạn đã gửi lời chúc tới cặp đôi!");
         nameInput.value = '';
         msgInput.value = '';
-        spawnLotusBurst(8);
+        spawnLotusBurst(6);
       }
 
       if (submitBtn) {
@@ -1332,32 +1337,43 @@
 
       document.querySelectorAll('.reveal-item').forEach(el => observer.observe(el));
 
+      let scrollTicking = false;
       window.addEventListener('scroll', () => {
-        const scrollTop = window.scrollY;
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-        const bar = document.getElementById('scroll-progress');
-        if (bar) bar.style.width = `${progress}%`;
+        if (scrollTicking) return;
+        scrollTicking = true;
+        requestAnimationFrame(() => {
+          const scrollTop = window.scrollY;
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+          const bar = document.getElementById('scroll-progress');
+          if (bar) bar.style.width = `${progress}%`;
+          scrollTicking = false;
+        });
       }, { passive: true });
     }
 
     // ==========================================
-    // 7. TỰ ĐỘNG CUỘN MƯỢT (IPHONE & DESKTOP) + HOA SEN RƠI ĐIÊU LUYỆN
+    // 7. TỰ ĐỘNG CUỘN ĐỀU THEO THỜI GIAN THỰC + HOA SEN RƠI
     // ==========================================
     let autoScrollRafId = null;
     let isAutoScrolling = false;
-    let scrollCarry = 0;
+    let lastScrollTime = 0;
+    let exactScrollY = 0;
     let effectsStarted = false;
     let lotusInterval = null;
 
-    function startAutoScroll(pixelsPerFrame = 0.75) {
+    function startAutoScroll(pixelsPerSecond = 28) {
       stopAutoScroll();
       isAutoScrolling = true;
-      scrollCarry = 0;
+      exactScrollY = window.scrollY;
+      lastScrollTime = performance.now();
       updateAutoScrollButton();
 
-      function step() {
+      function step(now) {
         if (!isAutoScrolling) return;
+
+        const dt = Math.min(0.1, (now - lastScrollTime) / 1000);
+        lastScrollTime = now;
 
         const maxScroll = Math.max(
           0,
@@ -1369,12 +1385,8 @@
           return;
         }
 
-        scrollCarry += pixelsPerFrame;
-        if (scrollCarry >= 1) {
-          const movePx = Math.floor(scrollCarry);
-          scrollCarry -= movePx;
-          window.scrollTo({ top: window.scrollY + movePx, behavior: 'auto' });
-        }
+        exactScrollY = Math.max(window.scrollY, exactScrollY) + pixelsPerSecond * dt;
+        window.scrollTo({ top: exactScrollY, behavior: 'auto' });
 
         autoScrollRafId = requestAnimationFrame(step);
       }
@@ -1388,7 +1400,6 @@
         autoScrollRafId = null;
       }
       isAutoScrolling = false;
-      scrollCarry = 0;
       updateAutoScrollButton();
     }
 
@@ -1425,7 +1436,7 @@
     });
 
     const lotusSvgVariants = [
-      `<svg viewBox="0 0 44 54" fill="none" class="w-full h-full drop-shadow-sm">
+      `<svg viewBox="0 0 44 54" fill="none" class="w-full h-full">
         <defs>
           <linearGradient id="lotusG1" x1="22" y1="2" x2="22" y2="52" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#F472B6"/>
@@ -1436,7 +1447,7 @@
         <path d="M22 2 C34 14, 40 30, 22 52 C4 30, 10 14, 22 2 Z" fill="url(#lotusG1)" stroke="#F48FB1" stroke-width="0.9"/>
         <path d="M22 6 C26 18, 27 32, 22 49 C17 32, 18 18, 22 6 Z" fill="#FFFFFF" opacity="0.45"/>
       </svg>`,
-      `<svg viewBox="0 0 44 54" fill="none" class="w-full h-full drop-shadow-sm">
+      `<svg viewBox="0 0 44 54" fill="none" class="w-full h-full">
         <defs>
           <linearGradient id="lotusG2" x1="22" y1="2" x2="22" y2="52" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#F9A8D4"/>
@@ -1447,7 +1458,7 @@
         <path d="M22 3 C36 16, 38 34, 22 51 C6 34, 8 16, 22 3 Z" fill="url(#lotusG2)" stroke="#F9A8D4" stroke-width="0.8"/>
         <path d="M22 8 L22 48" stroke="#F472B6" stroke-width="0.6" opacity="0.35"/>
       </svg>`,
-      `<svg viewBox="0 0 40 50" fill="none" class="w-full h-full drop-shadow-sm">
+      `<svg viewBox="0 0 40 50" fill="none" class="w-full h-full">
         <path d="M20 2 C31 12, 35 28, 20 48 C5 28, 9 12, 20 2 Z" fill="#FBCFE8" stroke="#EC4899" stroke-width="0.7" stroke-opacity="0.45"/>
         <path d="M20 6 C24 17, 25 30, 20 45 C15 30, 16 17, 20 6 Z" fill="#FFF5F9" opacity="0.7"/>
       </svg>`
@@ -1457,14 +1468,14 @@
       const petal = document.createElement('div');
       petal.className = 'lotus-petal';
 
-      const size = Math.random() * 14 + 15;
-      const left = Math.random() * 96;
-      const duration = Math.random() * 4.5 + 6.5;
+      const size = Math.random() * 13 + 15;
+      const left = Math.random() * 94;
+      const duration = Math.random() * 4 + 7;
 
       const dir = Math.random() > 0.5 ? 1 : -1;
-      const sway1 = dir * (Math.random() * 35 + 22);
-      const sway2 = -dir * (Math.random() * 32 + 18);
-      const sway3 = dir * (Math.random() * 28 + 14);
+      const sway1 = dir * (Math.random() * 32 + 20);
+      const sway2 = -dir * (Math.random() * 30 + 16);
+      const sway3 = dir * (Math.random() * 26 + 12);
 
       const r0 = Math.floor(Math.random() * 60 - 30);
       const r1 = r0 + dir * (Math.random() * 70 + 50);
@@ -1498,9 +1509,9 @@
       setTimeout(() => petal.remove(), duration * 1000 + 200);
     }
 
-    function spawnLotusBurst(count = 10) {
+    function spawnLotusBurst(count = 6) {
       for (let i = 0; i < count; i++) {
-        setTimeout(createLotusPetal, i * 140);
+        setTimeout(createLotusPetal, i * 180);
       }
     }
 
@@ -1509,11 +1520,11 @@
       effectsStarted = true;
 
       setTimeout(() => {
-        startAutoScroll(0.75);
+        startAutoScroll(28);
       }, 1450);
 
-      spawnLotusBurst(10);
-      lotusInterval = setInterval(createLotusPetal, 420);
+      spawnLotusBurst(6);
+      lotusInterval = setInterval(createLotusPetal, 850);
     }
 
     if ('scrollRestoration' in history) {
