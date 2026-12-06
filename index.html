@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<!-- <html lang="vi" class="scroll-smooth"> -->
-<html lang="vi" class="scroll-smooth">
+<html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -264,7 +263,7 @@
 
     .polaroid-card {
       background: #FFFFFF;
-      padding: 10px 10px 28px 10px;
+      padding: 10px 10px 24px 10px;
       border-radius: 14px;
       box-shadow: 0 14px 32px rgba(27, 73, 94, 0.12);
       border: 1px solid rgba(197, 160, 89, 0.25);
@@ -441,7 +440,7 @@
 
       <div class="pointer-events-none absolute inset-3 sm:inset-4 rounded-[28px] border border-champagne/30 z-10"></div>
 
-      <!-- 1. HERO SECTION -->
+      <!-- 1. HERO SECTION: ẢNH BÌA VÒM KÉP & TÊN CÔ DÂU CHÚ RỂ -->
       <section class="relative pt-12 pb-10 px-6 sm:px-12 text-center overflow-hidden">
         <div class="absolute -top-20 -left-20 w-72 h-72 rounded-full bg-sky-200/50 blur-3xl pointer-events-none"></div>
         <div class="absolute top-16 -right-16 w-64 h-64 rounded-full bg-cyan-100/60 blur-3xl pointer-events-none"></div>
@@ -458,25 +457,26 @@
           “Trăm năm tình viên mãn, bạc đầu nghĩa phu thê”
         </p>
 
+        <!-- Cụm ảnh nghệ thuật Scrapbook: Khung vòm chính (anh-cuoi-3.jpg) + Ảnh giọt nước (anh-cuoi-5.jpg) -->
         <div class="reveal-item relative max-w-md mx-auto my-4">
-          <div class="arch-frame p-2.5 bg-gradient-to-b from-champagne/40 via-sky-100/60 to-white shadow-xl mx-auto w-72 sm:w-80">
+          <div onclick="openLightbox(1)" class="cursor-pointer arch-frame p-2.5 bg-gradient-to-b from-champagne/40 via-sky-100/60 to-white shadow-xl mx-auto w-72 sm:w-80">
             <div class="arch-frame overflow-hidden aspect-[3/4] relative bg-sky-50">
               <img
                 id="hero-main-photo"
-                src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85"
+                src="anh-cuoi-3.jpg"
                 alt="Ảnh cưới Văn Đạt và Thùy Hương"
                 onerror="this.src='https://placehold.co/600x800/D9F1FC/1B495E?text=Van+Dat+%26+Thuy+Huong'"
-                class="w-full h-full object-cover transition duration-700 hover:scale-105"
+                class="w-full h-full object-cover object-top transition duration-700 hover:scale-105"
               />
             </div>
           </div>
 
-          <div class="hidden sm:block absolute -bottom-5 -right-2 w-32 h-32 p-1.5 bg-white/95 organic-blob shadow-lg border border-champagne/40">
+          <div onclick="openLightbox(2)" class="cursor-pointer hidden sm:block absolute -bottom-5 -right-2 w-32 h-32 p-1.5 bg-white/95 organic-blob shadow-lg border border-champagne/40 transition duration-500 hover:scale-105">
             <img
-              src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=500&q=80"
+              src="anh-cuoi-5.jpg"
               alt="Khoảnh khắc ngọt ngào"
               onerror="this.src='https://placehold.co/300x300/CBEDFB/1B495E?text=Love'"
-              class="w-full h-full object-cover organic-blob"
+              class="w-full h-full object-cover object-top organic-blob"
             />
           </div>
 
@@ -677,7 +677,7 @@
         </div>
       </section>
 
-      <!-- 4. ALBUM ẢNH CƯỚI SCRAPBOOK POLAROID -->
+      <!-- 4. ALBUM ẢNH CƯỚI SCRAPBOOK POLAROID (7 ẢNH CỦA BẠN) -->
       <section class="py-12 px-6 sm:px-12">
         <div class="reveal-item text-center max-w-xl mx-auto mb-10">
           <span class="text-xs uppercase tracking-[0.3em] text-champagneDark font-semibold">Our Sweet Memories</span>
@@ -687,29 +687,71 @@
           <p class="text-xs sm:text-sm text-warmGray mt-2">Chạm vào từng bức ảnh để xem kích thước lớn</p>
         </div>
 
-        <div class="reveal-item grid grid-cols-2 sm:grid-cols-3 gap-5 sm:gap-7 max-w-3xl mx-auto items-center">
-          <div onclick="openLightbox(0)" class="polaroid-card relative cursor-pointer -rotate-2">
+        <div class="reveal-item max-w-3xl mx-auto space-y-6">
+          <!-- Ảnh ngang nổi bật đầu Album (index 0: anh-cuoi-1.jpg) -->
+          <div onclick="openLightbox(0)" class="polaroid-card relative cursor-pointer max-w-2xl mx-auto">
             <div class="washi-tape"></div>
-            <div class="aspect-[3/4] rounded-lg overflow-hidden bg-sky-50">
-              <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=80" alt="Ảnh cưới 1" onerror="this.src='https://placehold.co/400x530/D9F1FC/1B495E?text=Photo+1'" class="w-full h-full object-cover" />
+            <div class="aspect-[16/10] rounded-lg overflow-hidden bg-sky-50">
+              <img src="anh-cuoi-1.jpg" alt="Ảnh cưới toàn cảnh Văn Đạt & Thùy Hương" onerror="this.src='https://placehold.co/800x500/D9F1FC/1B495E?text=Anh+Cuoi+1'" class="w-full h-full object-cover object-center" />
             </div>
-            <p class="font-script text-xl text-center text-burgundy mt-2">Ngày chung đôi</p>
+            <p class="font-script text-2xl text-center text-burgundy mt-2.5">Khởi đầu hành trình mới</p>
           </div>
 
-          <div onclick="openLightbox(1)" class="polaroid-card relative cursor-pointer rotate-2 sm:translate-y-4">
-            <div class="washi-tape" style="transform: translateX(-50%) rotate(4deg);"></div>
-            <div class="aspect-[3/4] rounded-lg overflow-hidden bg-sky-50">
-              <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=80" alt="Ảnh cưới 2" onerror="this.src='https://placehold.co/400x530/D9F1FC/1B495E?text=Photo+2'" class="w-full h-full object-cover" />
+          <!-- Lưới 6 ảnh dọc xếp nghệ thuật -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6 items-center pt-2">
+            <!-- index 1: anh-cuoi-3.jpg -->
+            <div onclick="openLightbox(1)" class="polaroid-card relative cursor-pointer -rotate-2">
+              <div class="washi-tape"></div>
+              <div class="aspect-[3/4] rounded-lg overflow-hidden bg-sky-50">
+                <img src="anh-cuoi-3.jpg" alt="Khoảnh khắc ngọt ngào" onerror="this.src='https://placehold.co/400x530/D9F1FC/1B495E?text=Anh+Cuoi+3'" class="w-full h-full object-cover object-top" />
+              </div>
+              <p class="font-script text-xl text-center text-burgundy mt-2">Khoảnh khắc ngọt ngào</p>
             </div>
-            <p class="font-script text-xl text-center text-burgundy mt-2">Nắm tay đi khắp thế gian</p>
-          </div>
 
-          <div onclick="openLightbox(2)" class="polaroid-card relative cursor-pointer -rotate-1 col-span-2 sm:col-span-1 max-w-[240px] sm:max-w-none mx-auto w-full">
-            <div class="washi-tape"></div>
-            <div class="aspect-[3/4] rounded-lg overflow-hidden bg-sky-50">
-              <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=700&q=80" alt="Ảnh cưới 3" onerror="this.src='https://placehold.co/400x530/D9F1FC/1B495E?text=Photo+3'" class="w-full h-full object-cover" />
+            <!-- index 2: anh-cuoi-5.jpg -->
+            <div onclick="openLightbox(2)" class="polaroid-card relative cursor-pointer rotate-2 sm:translate-y-3">
+              <div class="washi-tape" style="transform: translateX(-50%) rotate(4deg);"></div>
+              <div class="aspect-[3/4] rounded-lg overflow-hidden bg-sky-50">
+                <img src="anh-cuoi-5.jpg" alt="Dưới tấm khăn voan" onerror="this.src='https://placehold.co/400x530/D9F1FC/1B495E?text=Anh+Cuoi+5'" class="w-full h-full object-cover object-top" />
+              </div>
+              <p class="font-script text-xl text-center text-burgundy mt-2">Dưới tấm khăn voan</p>
             </div>
-            <p class="font-script text-xl text-center text-burgundy mt-2">Ánh mắt trao nhau</p>
+
+            <!-- index 3: anh-cuoi-6.jpg -->
+            <div onclick="openLightbox(3)" class="polaroid-card relative cursor-pointer -rotate-1">
+              <div class="washi-tape"></div>
+              <div class="aspect-[3/4] rounded-lg overflow-hidden bg-sky-50">
+                <img src="anh-cuoi-6.jpg" alt="Nắm tay đi khắp thế gian" onerror="this.src='https://placehold.co/400x530/D9F1FC/1B495E?text=Anh+Cuoi+6'" class="w-full h-full object-cover object-center" />
+              </div>
+              <p class="font-script text-xl text-center text-burgundy mt-2">Nắm tay đi khắp thế gian</p>
+            </div>
+
+            <!-- index 4: anh-cuoi-7.jpg -->
+            <div onclick="openLightbox(4)" class="polaroid-card relative cursor-pointer rotate-1">
+              <div class="washi-tape" style="transform: translateX(-50%) rotate(3deg);"></div>
+              <div class="aspect-[3/4] rounded-lg overflow-hidden bg-sky-50">
+                <img src="anh-cuoi-7.jpg" alt="Hạnh phúc vỡ òa" onerror="this.src='https://placehold.co/400x530/D9F1FC/1B495E?text=Anh+Cuoi+7'" class="w-full h-full object-cover object-center" />
+              </div>
+              <p class="font-script text-xl text-center text-burgundy mt-2">Hạnh phúc vỡ òa</p>
+            </div>
+
+            <!-- index 5: anh-cuoi-4.jpg -->
+            <div onclick="openLightbox(5)" class="polaroid-card relative cursor-pointer -rotate-2 sm:translate-y-3">
+              <div class="washi-tape"></div>
+              <div class="aspect-[3/4] rounded-lg overflow-hidden bg-rose-50">
+                <img src="anh-cuoi-4.jpg" alt="Song Hỷ Lâm Môn" onerror="this.src='https://placehold.co/400x530/D9F1FC/1B495E?text=Anh+Cuoi+4'" class="w-full h-full object-cover object-top" />
+              </div>
+              <p class="font-script text-xl text-center text-burgundy mt-2">Song Hỷ Lâm Môn</p>
+            </div>
+
+            <!-- index 6: 1796389900709_2079727anh-cuoi-2.jpg -->
+            <div onclick="openLightbox(6)" class="polaroid-card relative cursor-pointer rotate-2">
+              <div class="washi-tape" style="transform: translateX(-50%) rotate(-4deg);"></div>
+              <div class="aspect-[3/4] rounded-lg overflow-hidden bg-rose-50">
+                <img src="1796389900709_2079727anh-cuoi-2.jpg" alt="Trăm năm tình viên mãn" onerror="this.src='https://placehold.co/400x530/D9F1FC/1B495E?text=Anh+Cuoi+2'" class="w-full h-full object-cover object-top" />
+              </div>
+              <p class="font-script text-xl text-center text-burgundy mt-2">Trăm năm tình viên mãn</p>
+            </div>
           </div>
         </div>
       </section>
@@ -833,10 +875,25 @@
   </div>
 
   <!-- =========================================================
-       LIGHTBOX XEM ẢNH PHÓNG TO
+       LIGHTBOX XEM ẢNH PHÓNG TO (CÓ NÚT CHUYỂN ẢNH QUA LẠI)
        ========================================================= -->
   <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 z-[120] hidden items-center justify-center bg-charcoal/85 backdrop-blur-md p-4">
-    <img id="lightbox-img" src="" alt="Ảnh phóng to" class="max-h-[85vh] max-w-full object-contain rounded-2xl shadow-2xl border-2 border-white/80" />
+    <button type="button" onclick="closeLightbox()" aria-label="Đóng ảnh"
+            class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/90 text-charcoal flex items-center justify-center shadow-lg hover:scale-105 transition">
+      <i data-lucide="x" class="w-5 h-5"></i>
+    </button>
+
+    <button id="lightbox-prev-btn" type="button" onclick="navigateLightbox(-1, event)" aria-label="Ảnh trước"
+            class="absolute left-3 sm:left-6 w-11 h-11 rounded-full bg-white/90 text-burgundy flex items-center justify-center shadow-lg hover:scale-105 transition">
+      <i data-lucide="chevron-left" class="w-6 h-6"></i>
+    </button>
+
+    <img id="lightbox-img" onclick="event.stopPropagation()" src="" alt="Ảnh phóng to" class="max-h-[85vh] max-w-[82vw] object-contain rounded-2xl shadow-2xl border-2 border-white/80" />
+
+    <button id="lightbox-next-btn" type="button" onclick="navigateLightbox(1, event)" aria-label="Ảnh tiếp theo"
+            class="absolute right-3 sm:right-6 w-11 h-11 rounded-full bg-white/90 text-burgundy flex items-center justify-center shadow-lg hover:scale-105 transition">
+      <i data-lucide="chevron-right" class="w-6 h-6"></i>
+    </button>
   </div>
 
   <!-- =========================================================
@@ -853,7 +910,7 @@
 
   <script>
     // ==========================================
-    // 1. DỮ LIỆU THIỆP CƯỚI & CẤU HÌNH GOOGLE SHEETS
+    // 1. DỮ LIỆU THIỆP CƯỚI & DANH SÁCH 7 ẢNH CƯỚI
     // ==========================================
     const weddingData = {
       groom: "Văn Đạt",
@@ -861,12 +918,15 @@
       timeDisplay: "11:00 • Chủ Nhật, 27/12/2026",
       dateISO: "2026-12-27T11:00:00+07:00",
       audioUrl: "nhac-cuoi.mp3",
-      // Dán URL Web App từ Google Apps Script của bạn vào đây:
       GOOGLE_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbxl100ditNyOklcGeSKoq2SHZF6DM4vt1n6I1GuMc5ZUxjkSNv5jL7zf7tRhpJ5dy2b/exec",
       photos: [
-        "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=85",
-        "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=85",
-        "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1200&q=85"
+        "anh-cuoi-1.jpg",
+        "anh-cuoi-3.jpg",
+        "anh-cuoi-5.jpg",
+        "anh-cuoi-6.jpg",
+        "anh-cuoi-7.jpg",
+        "anh-cuoi-4.jpg",
+        "1796389900709_2079727anh-cuoi-2.jpg"
       ]
     };
 
@@ -897,7 +957,7 @@
     function openWeddingEnvelope() {
       if (envelopeOpened) return;
       envelopeOpened = true;
-      
+
       // Đưa trang về vị trí trên cùng trước khi mở thiệp
       window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
 
@@ -1038,7 +1098,7 @@
         renderWishes();
         return;
       }
-    
+
       try {
         const url = `${weddingData.GOOGLE_SCRIPT_URL}?t=${Date.now()}`;
         const res = await fetch(url, { cache: "no-store" });
@@ -1103,24 +1163,24 @@
       const attendInput = document.getElementById('guest-attend');
       const msgInput = document.getElementById('guest-message');
       const submitBtn = document.getElementById('submit-wish-btn');
-    
+
       const nameVal = nameInput.value.trim();
       const attendVal = attendInput.value;
       const msgVal = msgInput.value.trim();
-    
+
       if (!nameVal || !msgVal) return;
-    
+
       const newEntry = {
         name: nameVal,
         attend: attendVal,
         message: msgVal
       };
-    
+
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.textContent = "Đang gửi lời chúc...";
       }
-    
+
       if (isGoogleSheetConfigured()) {
         try {
           const formBody = new URLSearchParams({
@@ -1128,20 +1188,18 @@
             attend: attendVal,
             message: msgVal
           });
-    
+
           await fetch(weddingData.GOOGLE_SCRIPT_URL, {
             method: "POST",
             mode: "no-cors",
             body: formBody
           });
-    
-          // Hiển thị ngay lời chúc vừa gửi trên trang
+
           wishes.unshift(newEntry);
           renderWishes();
-    
-          // Tải lại danh sách chuẩn từ Google Sheet sau ~1.5 giây
+
           setTimeout(fetchWishesFromSheet, 1500);
-    
+
           showToast("Đã lưu xác nhận & lời chúc của bạn!");
           nameInput.value = '';
           msgInput.value = '';
@@ -1158,7 +1216,7 @@
         msgInput.value = '';
         spawnLotusBurst(8);
       }
-    
+
       if (submitBtn) {
         submitBtn.disabled = false;
         submitBtn.textContent = "Gửi Lời Chúc Mừng";
@@ -1172,8 +1230,10 @@
     }
 
     // ==========================================
-    // 6. MODAL, LIGHTBOX & SCROLL
+    // 6. MODAL, LIGHTBOX (CÓ CHUYỂN ẢNH) & SCROLL
     // ==========================================
+    let currentLightboxIndex = -1;
+
     function toggleGiftModal(show) {
       const modal = document.getElementById('gift-modal');
       if (!modal) return;
@@ -1181,13 +1241,32 @@
       modal.classList.toggle('flex', show);
     }
 
+    function updateLightboxNavVisibility(showNav) {
+      const prevBtn = document.getElementById('lightbox-prev-btn');
+      const nextBtn = document.getElementById('lightbox-next-btn');
+      if (prevBtn) prevBtn.classList.toggle('hidden', !showNav);
+      if (nextBtn) nextBtn.classList.toggle('hidden', !showNav);
+    }
+
     function openLightbox(index) {
       const modal = document.getElementById('lightbox-modal');
       const img = document.getElementById('lightbox-img');
       if (!modal || !img) return;
-      img.src = weddingData.photos[index] || weddingData.photos[0];
+
+      const total = weddingData.photos.length;
+      currentLightboxIndex = ((index % total) + total) % total;
+      img.src = weddingData.photos[currentLightboxIndex];
+      img.alt = `Ảnh cưới ${currentLightboxIndex + 1}`;
+      updateLightboxNavVisibility(true);
+
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+    }
+
+    function navigateLightbox(step, event) {
+      if (event) event.stopPropagation();
+      if (currentLightboxIndex < 0) return;
+      openLightbox(currentLightboxIndex + step);
     }
 
     function openPortraitLightbox(containerEl) {
@@ -1196,8 +1275,11 @@
       const clickedImg = containerEl ? containerEl.querySelector('img') : null;
       if (!modal || !img || !clickedImg) return;
 
+      currentLightboxIndex = -1;
       img.src = clickedImg.currentSrc || clickedImg.src;
       img.alt = clickedImg.alt || 'Ảnh phóng to';
+      updateLightboxNavVisibility(false);
+
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
@@ -1208,8 +1290,17 @@
       if (!modal) return;
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+      currentLightboxIndex = -1;
       if (img) img.src = '';
     }
+
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('lightbox-modal');
+      if (!modal || modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft' && currentLightboxIndex >= 0) navigateLightbox(-1);
+      if (e.key === 'ArrowRight' && currentLightboxIndex >= 0) navigateLightbox(1);
+    });
 
     function showToast(msg) {
       const toast = document.getElementById('toast-box');
@@ -1282,7 +1373,6 @@
         if (scrollCarry >= 1) {
           const movePx = Math.floor(scrollCarry);
           scrollCarry -= movePx;
-          // window.scrollTo(0, window.scrollY + movePx);
           window.scrollTo({ top: window.scrollY + movePx, behavior: 'auto' });
         }
 
@@ -1328,16 +1418,13 @@
       }
     }
 
-    // Chỉ dừng tự cuộn khi người dùng thực sự vuốt hoặc lăn chuột (không ngắt khi chạm nhẹ trên iPhone)
     ['wheel', 'touchmove'].forEach(evt => {
       window.addEventListener(evt, () => {
         if (isAutoScrolling) stopAutoScroll();
       }, { passive: true });
     });
 
-    // Mẫu SVG cánh hoa sen đa dạng sắc độ & đường gân mềm mại
     const lotusSvgVariants = [
-      // Cánh sen hồng phấn đậm đầu cánh
       `<svg viewBox="0 0 44 54" fill="none" class="w-full h-full drop-shadow-sm">
         <defs>
           <linearGradient id="lotusG1" x1="22" y1="2" x2="22" y2="52" gradientUnits="userSpaceOnUse">
@@ -1349,7 +1436,6 @@
         <path d="M22 2 C34 14, 40 30, 22 52 C4 30, 10 14, 22 2 Z" fill="url(#lotusG1)" stroke="#F48FB1" stroke-width="0.9"/>
         <path d="M22 6 C26 18, 27 32, 22 49 C17 32, 18 18, 22 6 Z" fill="#FFFFFF" opacity="0.45"/>
       </svg>`,
-      // Cánh sen trắng tinh khôi phớt hồng
       `<svg viewBox="0 0 44 54" fill="none" class="w-full h-full drop-shadow-sm">
         <defs>
           <linearGradient id="lotusG2" x1="22" y1="2" x2="22" y2="52" gradientUnits="userSpaceOnUse">
@@ -1361,7 +1447,6 @@
         <path d="M22 3 C36 16, 38 34, 22 51 C6 34, 8 16, 22 3 Z" fill="url(#lotusG2)" stroke="#F9A8D4" stroke-width="0.8"/>
         <path d="M22 8 L22 48" stroke="#F472B6" stroke-width="0.6" opacity="0.35"/>
       </svg>`,
-      // Cánh sen nhỏ nghiêng tự nhiên
       `<svg viewBox="0 0 40 50" fill="none" class="w-full h-full drop-shadow-sm">
         <path d="M20 2 C31 12, 35 28, 20 48 C5 28, 9 12, 20 2 Z" fill="#FBCFE8" stroke="#EC4899" stroke-width="0.7" stroke-opacity="0.45"/>
         <path d="M20 6 C24 17, 25 30, 20 45 C15 30, 16 17, 20 6 Z" fill="#FFF5F9" opacity="0.7"/>
@@ -1372,11 +1457,10 @@
       const petal = document.createElement('div');
       petal.className = 'lotus-petal';
 
-      const size = Math.random() * 14 + 15; // 15px - 29px
+      const size = Math.random() * 14 + 15;
       const left = Math.random() * 96;
-      const duration = Math.random() * 4.5 + 6.5; // 6.5s - 11s rơi bay bổng
+      const duration = Math.random() * 4.5 + 6.5;
 
-      // Quỹ đạo lượn chữ S tự nhiên cho từng cánh
       const dir = Math.random() > 0.5 ? 1 : -1;
       const sway1 = dir * (Math.random() * 35 + 22);
       const sway2 = -dir * (Math.random() * 32 + 18);
@@ -1424,23 +1508,20 @@
       if (effectsStarted) return;
       effectsStarted = true;
 
-      // Bắt đầu tự cuộn nhẹ sau khi phong bì mở xong
       setTimeout(() => {
         startAutoScroll(0.75);
       }, 1450);
 
-      // Thả sẵn một đợt hoa sen và duy trì rơi liên tục dày dặn hơn
       spawnLotusBurst(10);
       lotusInterval = setInterval(createLotusPetal, 420);
     }
 
-    // Chặn trình duyệt tự khôi phục vị trí cuộn cũ khi tải lại trang
     if ('scrollRestoration' in history) {
       history.scrollRestoration = 'manual';
     }
 
-    // Khởi chạy toàn bộ trang
     window.addEventListener('DOMContentLoaded', () => {
+      window.scrollTo(0, 0);
       try {
         if (typeof lucide !== 'undefined') lucide.createIcons();
         renderCardData();
