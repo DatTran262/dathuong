@@ -455,7 +455,10 @@
         </p>
 
         <h2 id="hero-names" class="reveal-item font-script text-[38px] sm:text-7xl text-charcoal leading-snug mb-2 text-center mx-auto px-1">
-          Văn Đạt <span class="text-champagneDark text-3xl sm:text-6xl">&amp;</span> Thùy Hương
+          <!-- Văn Đạt <span class="text-champagneDark text-3xl sm:text-6xl">&amp;</span> Thùy Hương -->
+          <span class="block">Văn Đạt</span>
+          <span class="block text-champagneDark text-4xl sm:text-6xl my-0.5">&amp;</span>
+          <span class="block">Thùy Hương</span>
         </h2>
 
         <p id="hero-subtitle" class="reveal-item font-serif italic text-base sm:text-lg text-warmGray max-w-md mx-auto mb-8">
@@ -1130,7 +1133,14 @@
 
       if (envNames) envNames.textContent = pairText;
       if (envMono) envMono.textContent = initials.toUpperCase();
-      if (heroNames) heroNames.innerHTML = `${weddingData.groom} <span class="text-champagneDark text-3xl sm:text-6xl">&amp;</span> ${weddingData.bride}`;
+      // if (heroNames) heroNames.innerHTML = `${weddingData.groom} <span class="text-champagneDark text-3xl sm:text-6xl">&amp;</span> ${weddingData.bride}`;
+      if (heroNames) {
+        heroNames.innerHTML = `
+          <span class="block">${weddingData.groom}</span>
+          <span class="block text-champagneDark text-4xl sm:text-6xl my-0.5">&amp;</span>
+          <span class="block">${weddingData.bride}</span>
+        `;
+      }
       if (footerNames) footerNames.textContent = pairText;
       if (timeDisplay) timeDisplay.textContent = weddingData.timeDisplay;
     }
