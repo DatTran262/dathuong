@@ -1411,46 +1411,56 @@
     let effectsStarted = false;
     let lotusInterval = null;
 
-    function startAutoScroll(pixelsPerSecond = 28) {
+
+function startAutoScroll(pixelsPerSecond = 28) {
+  stopAutoScroll();
+
+  isAutoScrolling = true;
+  let startTime = null;
+  const startY = window.scrollY;
+
+  updateAutoScrollButton();
+
+  function step(timestamp) {
+    if (!isAutoScrolling) return;
+
+    if (startTime === null) startTime = timestamp;
+
+    const elapsed = (timestamp - startTime) / 1000;
+
+    const maxScroll = Math.max(
+      0,
+      document.documentElement.scrollHeight - window.innerHeight
+    );
+
+    const targetY = Math.min(
+      startY + elapsed * pixelsPerSecond,
+      maxScroll
+    );
+
+    window.scrollTo(0, targetY);
+
+    if (targetY >= maxScroll - 1) {
       stopAutoScroll();
-      isAutoScrolling = true;
-      exactScrollY = window.scrollY;
-      lastScrollTime = performance.now();
-      updateAutoScrollButton();
-
-      function step(now) {
-        if (!isAutoScrolling) return;
-
-        const dt = Math.min(0.1, (now - lastScrollTime) / 1000);
-        lastScrollTime = now;
-
-        const maxScroll = Math.max(
-          0,
-          document.documentElement.scrollHeight - window.innerHeight
-        );
-
-        if (window.scrollY >= maxScroll - 2) {
-          stopAutoScroll();
-          return;
-        }
-
-        exactScrollY = Math.max(window.scrollY, exactScrollY) + pixelsPerSecond * dt;
-        window.scrollTo({ top: exactScrollY, behavior: 'auto' });
-
-        autoScrollRafId = requestAnimationFrame(step);
-      }
-
-      autoScrollRafId = requestAnimationFrame(step);
+      return;
     }
 
-    function stopAutoScroll() {
-      if (autoScrollRafId !== null) {
-        cancelAnimationFrame(autoScrollRafId);
-        autoScrollRafId = null;
-      }
-      isAutoScrolling = false;
-      updateAutoScrollButton();
-    }
+    autoScrollRafId = requestAnimationFrame(step);
+  }
+
+  autoScrollRafId = requestAnimationFrame(step);
+}
+
+function stopAutoScroll() {
+  if (autoScrollRafId !== null) {
+    cancelAnimationFrame(autoScrollRafId);
+    autoScrollRafId = null;
+  }
+
+  isAutoScrolling = false;
+  updateAutoScrollButton();
+}
+
 
     function toggleAutoScroll() {
       if (isAutoScrolling) {
